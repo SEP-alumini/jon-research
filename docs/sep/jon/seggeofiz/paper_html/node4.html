@@ -1,0 +1,165 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>PROGRAM FOR MULTIDIMENSIONAL CONVOLUTION</TITLE>
+<META NAME="description" CONTENT="PROGRAM FOR MULTIDIMENSIONAL CONVOLUTION">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node3.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">FEATURES OF 1-D THAT</A>
+<B> Up:</B> <A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">Multidimensional recursive filters via</A>
+<B> Previous:</B> <A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node3.html">EXAMPLES OF SIMPLE 2-D</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00040000000000000000">
+PROGRAM FOR MULTIDIMENSIONAL CONVOLUTION</A>
+</H1>
+Let us unroll the filter helix seen in Figure <A HREF="#fig:sergey-helix">2</A>
+and see what we have.
+Start from the idea that a 2-D filter is generally made
+from a cluster of values near one another in two dimensions
+similar to the Laplacian operator in the figure.
+We see that in the helical approach,
+a 2-D filter is a 1-D filter containing some long intervals of zeros.
+The intervals are the length of a 1-D seismogram.
+<P><P>
+A program for 2-D convolution with a 1-D convolution program,
+could convolve with the somewhat long 1-D strip,
+but it is much more cost effective to ignore the many zeros,
+which is what we do.
+We do not multiply by the backside zeros, nor do we even store them in memory.
+Whereas an ordinary convolution program would do time shifting
+by a code line like <TT>ip=iq-lag</TT>,
+subroutine
+<TT>helicon()</TT>
+ignores the many zero filter values on backside of the tube
+by using the code <TT>ip=iq-lag(ib)</TT>
+where a counter <TT>ib</TT> ranges over the nonzero filter coefficients.
+Before subroutine <TT>helicon()</TT> is invoked,
+we need to prepare two lists,
+one list containing nonzero filter coefficients <TT>bb(ib)</TT>,
+and the other list containing the corresponding lags <TT>lag(ib)</TT>
+measured to include multiple wraps around the helix.
+For example, the 2-D Laplace operator
+<A NAME="eqn:2dlaplace">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2dlaplace">&#160;</A><IMG WIDTH="70" HEIGHT="99"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img15.gif"
+ ALT="\begin{displaymath}
+\begin{array}
+{rrr}
+ & 1 & \\  1 & -4 & 1 \\  & 1 &\end{array}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+can be thought of as the 1-D filter
+<A NAME="eqn:2dlapfil">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2dlapfil">&#160;</A><IMG WIDTH="259" HEIGHT="16"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img16.gif"
+ ALT="\begin{displaymath}
+1,0,\cdots,0,1,-4,1,0,\cdots,0,1,0,\cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+The first filter coefficient (at lag 0)
+in the filter (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node4.html#eqn:2dlapfil">5</A>)
+is +1.0 as is implicit to subroutine <TT>helicon()</TT>.
+To apply the remaining Laplacian coefficients on a <IMG WIDTH="81" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img17.gif"
+ ALT="$1000\times 1000$"> mesh
+requires the two four-component vectors:
+<P><P>
+<SMALL>
+<PRE>
+                i    lag(i)   bb(i)
+               ---   ------   -----
+                1      999      1.0
+                2     1000     -4.0
+                3     1001      1.0
+                4     2000      1.0
+</PRE>
+</SMALL>
+<P><P>
+Subroutine <TT>helicon()</TT> did the convolution job for Figure <A HREF="#fig:diamond">1</A>.
+The second half of subroutine <TT>helicon()</TT> does adjoint filtering.
+The adjoint of filtering is filtering backwards.
+[The ends of the 1-D axis are a little tricky
+(one end transient, the other truncated)
+but the code passes the dot-product test for adjoints
+<IMG WIDTH="123" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img18.gif"
+ ALT="$\bold q'(\bold B\bold p)=(\bold B'\bold q)'\bold p$">.]
+<P>
+helicon.rt
+<P><P>
+The companion program for deconvolution is virtually identical,
+except for the obvious differences between equations
+(<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node2.html#eqn:convolution">1</A>) and
+(<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node2.html#eqn:deconvolution">2</A>).
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html56"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html54"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html48"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html57"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">FEATURES OF 1-D THAT</A>
+<B> Up:</B> <A NAME="tex2html55"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">Multidimensional recursive filters via</A>
+<B> Previous:</B> <A NAME="tex2html49"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node3.html">EXAMPLES OF SIMPLE 2-D</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+5/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

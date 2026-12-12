@@ -1,0 +1,542 @@
+\batchmode
+\documentclass[11pt,minimal]{sep2e}
+\makeatletter
+\usepackage{html}
+
+\def\figdir{/jon/resfig/optical}
+
+\def\eq{\quad = \quad}
+
+
+\makeatother
+\ifx\AtBeginDocument\undefined \newcommand{\AtBeginDocument}[1]{}\fi
+\newenvironment{tex2html_wrap}{}{}
+\newbox\sizebox
+\setlength{\hoffset}{0pt}\setlength{\voffset}{0pt}
+\addtolength{\textheight}{\footskip}\setlength{\footskip}{0pt}
+\addtolength{\textheight}{\topmargin}\setlength{\topmargin}{0pt}
+\addtolength{\textheight}{\headheight}\setlength{\headheight}{0pt}
+\addtolength{\textheight}{\headsep}\setlength{\headsep}{0pt}
+\setlength{\textwidth}{349pt}
+\newwrite\lthtmlwrite
+\makeatletter
+\let\realnormalsize=\normalsize
+\topskip=0pt
+\def\preveqno{}\let\real@float=\@float \let\realend@float=\end@float
+\def\@float{\let\@savefreelist\@freelist\real@float}
+\def\end@float{\realend@float\global\let\@freelist\@savefreelist}
+\let\real@dbflt=\@dbflt \let\end@dblfloat=\end@float
+\let\@largefloatcheck=\relax
+\def\@dbflt{\let\@savefreelist\@freelist\real@dbflt}
+\def\adjustnormalsize{\def\normalsize{\mathsurround=0pt \realnormalsize\parindent=0pt\abovedisplayskip=0pt\belowdisplayskip=0pt}\normalsize}
+\def\lthtmltypeout#1{{\let\protect\string\immediate\write\lthtmlwrite{#1}}}%
+\newcommand\lthtmlhboxmathA{\adjustnormalsize\setbox\sizebox=\hbox\bgroup}%
+\newcommand\lthtmlvboxmathA{\adjustnormalsize\setbox\sizebox=\vbox\bgroup%
+ \let\ifinner=\iffalse }%
+\newcommand\lthtmlboxmathZ{\@next\next\@currlist{}{\def\next{\voidb@x}}%
+ \expandafter\box\next\egroup}%
+\newcommand\lthtmlmathtype[1]{\def\lthtmlmathenv{#1}}%
+\newcommand\lthtmllogmath{\lthtmltypeout{l2hSize %
+:\lthtmlmathenv:\the\ht\sizebox::\the\dp\sizebox::\the\wd\sizebox.\preveqno}}%
+\newcommand\lthtmlfigureA[1]{\let\@savefreelist\@freelist
+       \lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmlfigureZ{\lthtmlboxmathZ\lthtmllogmath\copy\sizebox
+       \global\let\@freelist\@savefreelist}%
+\newcommand\lthtmldisplayA[1]{\lthtmlmathtype{#1}\lthtmlvboxmathA}%
+\newcommand\lthtmldisplayB[1]{\edef\preveqno{(\theequation)}%
+  \lthtmldisplayA{#1}\let\@eqnnum\relax}%
+\newcommand\lthtmldisplayZ{\lthtmlboxmathZ\lthtmllogmath\lthtmlsetmath}%
+\newcommand\lthtmlinlinemathA[1]{\lthtmlmathtype{#1}\lthtmlhboxmathA  \vrule height1.5ex width0pt }%
+\newcommand\lthtmlinlinemathZ{\egroup\expandafter\ifdim\dp\sizebox>0pt %
+  \expandafter\centerinlinemath\fi\lthtmllogmath\lthtmlsetmath}
+\def\lthtmlsetmath{\hbox{\vrule width0pt\vtop{\vbox{%
+  \kern.5pt\kern1.25 pt\hbox{\hglue.5pt\copy\sizebox\hglue1.25 pt}\kern.5pt%
+  \ifdim\dp\sizebox>0pt\kern1.25 pt\fi}%
+  \ifdim\hsize>\wd\sizebox \hrule depth0pt height0pt\fi}}}
+\def\centerinlinemath{\dimen1=\ht\sizebox
+  \ifdim\dimen1<\dp\sizebox \ht\sizebox=\dp\sizebox
+  \else \dp\sizebox=\ht\sizebox \fi}
+
+\def\lthtmlcheckvsize{\ifdim\ht\sizebox<\vsize\expandafter\vfill
+  \else\expandafter\vss\fi}%
+\makeatletter
+
+
+\begin{document}
+\pagestyle{empty}\thispagestyle{empty}%
+\lthtmltypeout{latex2htmlLength hsize=\the\hsize}%
+\lthtmltypeout{latex2htmlLength vsize=\the\vsize}%
+\lthtmltypeout{latex2htmlLength hoffset=\the\hoffset}%
+\lthtmltypeout{latex2htmlLength voffset=\the\voffset}%
+\lthtmltypeout{latex2htmlLength topmargin=\the\topmargin}%
+\lthtmltypeout{latex2htmlLength topskip=\the\topskip}%
+\lthtmltypeout{latex2htmlLength headheight=\the\headheight}%
+\lthtmltypeout{latex2htmlLength headsep=\the\headsep}%
+\lthtmltypeout{latex2htmlLength parskip=\the\parskip}%
+\lthtmltypeout{latex2htmlLength oddsidemargin=\the\oddsidemargin}%
+\makeatletter
+\if@twoside\lthtmltypeout{latex2htmlLength evensidemargin=\the\evensidemargin}%
+\else\lthtmltypeout{latex2htmlLength evensidemargin=\the\oddsidemargin}\fi%
+\makeatother
+
+\batchmode 
+%
+
+\inputdir{/homes/sep/jon/res/optical}
+\inputdir{}
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline212}%
+$100\times$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath218}%
+\begin{displaymath}\hat{\bold m} = (\bold A'\bold A)^{-1}\bold A'\bold d\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath220}%
+\begin{displaymath}\hat{\bold m} = \bold A'(\bold A'\bold A)^{-1}\bold d\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline222}%
+$\bold A'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline224}%
+$\bold A$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath246}%
+\begin{displaymath}t^2 = \tau^2 + h^2/v(\tau )^2\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline250}%
+$\tau$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline264}%
+$v(\tau)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{section}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline270}%
+$\left[
+        \begin{array}{rr}
+        1 & 1 \\        1 & 1
+        \end{array}
+ \right]
+$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline272}%
+$\left[
+        \begin{array}{rrr}
+        1 & 2 & 1\\        2 & 4 & 2\\        1 & 2 & 1
+        \end{array}
+ \right]
+$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline274}%
+$ \bold b = ( 1,1,0,0, \cdots, 0, 1,1) $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline276}%
+$ \bold r = ( 1,2,1,0,\cdots,0,2,4,2,0,\cdots,1,2,1)$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline282}%
+$b_\tau$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath57}%
+\begin{displaymath}
+q_t \quad =\quad p_t + \sum_{\tau>0} b_\tau p_{t-\tau}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath62}%
+\begin{displaymath}
+p_t \quad =\quad q_t - \sum_{\tau>0} b_\tau p_{t-\tau}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath74}%
+\begin{displaymath}\left[
+        \begin{array}{cc}
+                0    & -1/4 \\                1    & -1/4 \\                -1/4 & -1/4
+        \end{array}
+        \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline286}%
+$\bold q$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline288}%
+$\bold q/\bold F$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline290}%
+$(\bold q/\bold F)/\bold F'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline292}%
+$((\bold q/\bold F)/\bold F')\bold F'\bold F$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline294}%
+$\bold F'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline296}%
+$(1/\bold F)/\bold F'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayA{displaymath98}%
+\begin{displaymath}
+\bold r = (-1,0,\cdots,0,-1,4,-1,0, \cdots,0,-1)
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline298}%
+$\bold h$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath102}%
+\begin{displaymath}\bold h \quad = \quad(1.791,-.651,-.044,-.024,\cdots,\cdots,-.044,-.087,-.200,-.558 )
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline300}%
+$\bold r$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline302}%
+$\bold R$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath105}%
+\begin{displaymath}\bold R \quad = \quad
+\left[
+        \begin{array} {rrr}
+               & -1 &     \\        -1     &  4 &  -1 \\               & -1 &
+        \end{array}
+\right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline304}%
+$\nabla^2= {\partial^2\over \partial x^2} + {\partial^2\over \partial y^2} $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline308}%
+$\bold H$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath113}%
+\begin{displaymath}
+\bold H \quad = \quad
+  \left[
+    \begin{array} {rrrrrrrrr}
+             &      &       &       & 1.791 &  -.651 & -.044  & -.024& \cdots \\      \cdots &-.044 & -.087 & -.200 & -.558 &        &        &      &
+    \end{array}
+  \right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline312}%
+$\bold H'\bold H =\bold R=-\nabla^2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline316}%
+${\partial\over\partial y}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline328}%
+$\sqrt{|k_x^2+k_y^2|}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline338}%
+$-\nabla^2$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline346}%
+$180^\circ$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline350}%
+${\partial\over\partial x}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline356}%
+$\bold q/\bold H$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline358}%
+$(\bold q/\bold H)/\bold H'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline362}%
+$\bold p =(\bold q/\bold H)/\bold H'$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline364}%
+$\ \ \nabla^2 \bold p = -\bold q\ \ $%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline368}%
+$N\times M$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline372}%
+$\partial_{xx}+\partial_{yy}$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline374}%
+$4\times 3$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath149}%
+\begin{displaymath}
+-\ \nabla^2 \quad = \quad
+\begin{array}{|rrrr|rrrr|rrrr|} \hline
+&&&& &&&& &&&  \\\  4\ &\-1\ &\ \cdot\ &\ \cdot\
+&\ -1\ &\ \cdot\ &\ \cdot\ &\ \cdot\
+&\ \cdot\ &\ \cdot\ &\ \cdot\ &\ \cdot\  \\&&&& &&&& &&&  \\  -1  &   4  &   -1     &  \cdot
+&  \cdot &-1 & \cdot  & \cdot
+& \cdot  &  \cdot  &  \cdot &  \cdot    \\&&&& &&&& &&&  \\\cdot & -1  &   4  & -1
+&  \cdot  &  \cdot &-1  &  \cdot
+&  \cdot  &  \cdot  &  \cdot  &  \cdot   \\&&&& &&&& &&&  \\\cdot &  \cdot & -1 &   4
+&  h  &  \cdot  &  \cdot &-1
+&  \cdot  &  \cdot  &  \cdot  &  \cdot  \\&&&& &&&& &&&  \\   \hline
+&&&& &&&& &&&  \\  -1  &  \cdot  &  \cdot  &  h
+&   4   &  -1   &  \cdot  &  \cdot
+& -1  &  \cdot  &  \cdot &  \cdot
+\\&&&& &&&& &&&  \\   \cdot &-1 & \cdot  &  \cdot
+& -1  &   4  &   -1     &  \cdot
+&  \cdot &-1 & \cdot  &  \cdot
+\\&&&& &&&& &&&  \\  \cdot  &  \cdot &-1  &  \cdot
+&  \cdot &   -1     &   4   & -1
+& \cdot  &  \cdot &-1  &  \cdot
+\\&&&& &&&& &&&  \\  \cdot  &  \cdot  &  \cdot &-1
+& \cdot  &  \cdot  & -1  &   4
+& h  &  \cdot  &  \cdot &-1
+\\&&&& &&&& &&&  \\    \hline
+&&&& &&&& &&&  \\  \cdot  &  \cdot  &  \cdot  &  \cdot
+& -1  &  \cdot  &  \cdot  &  h
+&   4   &  -1   &  \cdot  &  \cdot
+\\&&&& &&&& &&&  \\  \cdot  &  \cdot  &  \cdot  &  \cdot
+&  \cdot &-1 & \cdot  &  \cdot
+& -1  &   4  &   -1     &  \cdot
+\\&&&& &&&& &&&  \\  \cdot  &  \cdot  &  \cdot  &  \cdot
+& \cdot  &  \cdot &-1  &  \cdot
+&  \cdot &   -1     &   4   & -1
+\\&&&& &&&& &&&  \\  \cdot  &  \cdot  &  \cdot  &  \cdot
+& \cdot  &  \cdot  &  \cdot &-1
+& \cdot  &  \cdot  & -1  &   4
+\\&&&& &&&& &&&  \\   \hline
+\end{array}
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayA{displaymath158}%
+\begin{displaymath}\bold H \ = \ \
+\left[
+\begin{array}{rrrrrrrrrrrr}
+  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot\\\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot\\\cdot&\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot\\\cdot&\cdot&\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot\\\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot\\\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8
+\end{array}
+\right]
+\end{displaymath}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline392}%
+$-\nabla^2 =\bold H'\bold H$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray168}%
+\begin{eqnarray}\bold 0 &\approx& \bold F \bold m - \bold d \\\bold 0 &\approx& \bold A \bold m
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline396}%
+$\bold p=\bold A\bold m$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline398}%
+$\bold d$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline400}%
+$\bold m$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline404}%
+$\nabla$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray172}%
+\begin{eqnarray}
+\bold 0 &\approx& \bold r \quad = \quad\bold L \bold m - \bold d \\
+\bold 0 &\approx& \bold p \quad = \quad\bold A \bold m
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline410}%
+$\bold p$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline414}%
+$-\nabla^2 = \bf div \cdot grad = H'H$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmlinlinemathA{tex2html_wrap_inline426}%
+$\bold m = \bold A^{-1} \bold p$%
+\lthtmlinlinemathZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+{\newpage\clearpage
+\lthtmldisplayB{eqnarray178}%
+\begin{eqnarray}
+\bold 0 &\approx& \bold L \bold A^{-1} \bold p - \bold d \\
+\bold 0 &\approx& \bold p
+\end{eqnarray}%
+\lthtmldisplayZ
+\hfill\lthtmlcheckvsize\clearpage}
+
+\stepcounter{subsection}
+
+\bgroup 
+%
+
+
+\egroup 
+%
+
+
+\bgroup 
+%
+
+
+\egroup 
+%
+
+
+\end{document}

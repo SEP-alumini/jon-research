@@ -1,0 +1,83 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 3.0//EN">
+<!--Converted with LaTeX2HTML 96.1 (Feb 5, 1996) by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds -->
+<HTML>
+<HEAD>
+<TITLE>FITTING FRAMEWORK</TITLE>
+<META NAME="description" CONTENT="FITTING FRAMEWORK">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<LINK REL=STYLESHEET HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/index.css">
+</HEAD>
+<BODY LANG="EN">
+ <A NAME="tex2html27" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/node3.html"><IMG WIDTH=56 HEIGHT=46 ALIGN=BOTTOM ALT="next" SRC="http://sepwww.stanford.edu/latex2html/next.gif" BORDER=0></A> <A NAME="tex2html25" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/index.html"><IMG WIDTH=56 HEIGHT=46 ALIGN=BOTTOM ALT="up" SRC="http://sepwww.stanford.edu/latex2html/up.gif" BORDER=0></A> <A NAME="tex2html19" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/node1.html"><IMG  ALIGN=BOTTOM ALT="gif" SRC="http://sepwww.stanford.edu/latex2html/prev.gif" BORDER=0></A>   <A HREF=".all_print.sepsh"><IMG WIDTH=56 HEIGHT=46 ALIGN=BOTTOM ALT="print" SRC="http://sepwww.stanford.edu/latex2html/print.gif" BORDER=0></A> <A HREF="../Gif/.all_clean.clean"><IMG WIDTH=56 HEIGHT=46 ALIGN=BOTTOM ALT="clean" SRC="http://sepwww.stanford.edu/latex2html/clean.gif" BORDER=0></A><BR>
+<B> Next:</B> <A NAME="tex2html28" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/node3.html">ROUGH VELOCITY(z)</A>
+<B>Up:</B> <A NAME="tex2html26" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/index.html">Claerbout: Super resolution</A>
+<B> Previous:</B> <A NAME="tex2html20" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/node1.html">INTRODUCTION</A>
+<BR> <P>
+<H1><A NAME="SECTION00020000000000000000">FITTING FRAMEWORK</A></H1>
+<P>
+<P>
+The operator of interest is the one that creates many offsets
+of seismic data from a zero-offset model space.
+<DL ><DT><STRONG> <IMG WIDTH=6 HEIGHT=8 ALIGN=BOTTOM ALT="tex2html_wrap_inline62" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img1.gif"  > </STRONG>
+<DD>
+	is a white seismic trace (model) at zero-offset
+<DT><STRONG> <IMG WIDTH=17 HEIGHT=27 ALIGN=MIDDLE ALT="tex2html_wrap_inline64" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img2.gif"  > </STRONG>
+<DD>
+	is a red seismic trace (data) at nonzero-offset  <IMG WIDTH=16 HEIGHT=17 ALIGN=MIDDLE ALT="tex2html_wrap_inline66" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img3.gif"  > 
+<DT><STRONG> <IMG WIDTH=11 HEIGHT=12 ALIGN=BOTTOM ALT="tex2html_wrap_inline68" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img4.gif"  > </STRONG>
+<DD>	is a seismic band pass filter
+<DT><STRONG> <IMG WIDTH=22 HEIGHT=26 ALIGN=MIDDLE ALT="tex2html_wrap_inline70" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img5.gif"  > </STRONG>
+<DD>
+			sprays along hyperbola
+				using a known, rough  <I>v</I>(<I>z</I>) 
+<DT><STRONG> <IMG WIDTH=23 HEIGHT=32 ALIGN=MIDDLE ALT="tex2html_wrap_inline74" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img6.gif"  > </STRONG>
+<DD>
+			sprays 
+				using a known, smooth  <IMG WIDTH=32 HEIGHT=29 ALIGN=MIDDLE ALT="tex2html_wrap_inline76" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img7.gif"  >  
+ </DL>
+The operator of interest is the one that transforms
+ <IMG WIDTH=6 HEIGHT=8 ALIGN=BOTTOM ALT="tex2html_wrap_inline62" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img1.gif"  >  to all the data
+ <IMG WIDTH=17 HEIGHT=27 ALIGN=MIDDLE ALT="tex2html_wrap_inline64" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img2.gif"  > 
+at all of the offsets  <IMG WIDTH=16 HEIGHT=17 ALIGN=MIDDLE ALT="tex2html_wrap_inline66" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img3.gif"  > .
+<P>
+<P> <IMG WIDTH=500 HEIGHT=20 ALIGN=BOTTOM ALT="equation18" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img8.gif"  > <P>
+<P>
+Here is a trivial idea:
+Estimates  <IMG WIDTH=14 HEIGHT=26 ALIGN=MIDDLE ALT="tex2html_wrap_inline84" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img9.gif"  > 
+of  <IMG WIDTH=6 HEIGHT=8 ALIGN=BOTTOM ALT="tex2html_wrap_inline62" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img1.gif"  >  from data
+ <IMG WIDTH=17 HEIGHT=27 ALIGN=MIDDLE ALT="tex2html_wrap_inline64" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img2.gif"  > 
+at different offsets  <IMG WIDTH=16 HEIGHT=17 ALIGN=MIDDLE ALT="tex2html_wrap_inline66" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img3.gif"  > 
+have different spectral bands because of NMO stretch.
+Wide offsets create low frequency.
+Trouble is, these low frequencies add little spectral bandwidth.
+We want extra high frequencies too.
+<P>
+<P>
+We know a simple two-step process where
+one offset can be obtained from another:
+First moveout for one offset.  Then inverse moveout for the other offset.
+Whenever such offset continuation works,
+extra offsets cannot bring us extra information.
+Extra traces give only redundancy.
+<P>
+<P>
+Inversion theory says if the transformation has no null space
+we should be able to solve for everything.
+Since in practice we cannot seem to obtain that extra bandwidth,
+it seems that
+the operator  <IMG WIDTH=35 HEIGHT=26 ALIGN=MIDDLE ALT="tex2html_wrap_inline92" SRC="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/img10.gif"  > 
+has a large null space,
+about equal in size to the trace length times one minus the number of offsets.
+<P>
+<HR><A NAME="tex2html27" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/node3.html"><IMG WIDTH=56 HEIGHT=46 ALIGN=BOTTOM ALT="next" SRC="http://sepwww.stanford.edu/latex2html/next.gif" BORDER=0></A> <A NAME="tex2html25" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/index.html"><IMG WIDTH=56 HEIGHT=46 ALIGN=BOTTOM ALT="up" SRC="http://sepwww.stanford.edu/latex2html/up.gif" BORDER=0></A> <A NAME="tex2html19" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/node1.html"><IMG  ALIGN=BOTTOM ALT="gif" SRC="http://sepwww.stanford.edu/latex2html/prev.gif" BORDER=0></A>  <BR>
+<B> Next:</B> <A NAME="tex2html28" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/node3.html">ROUGH VELOCITY(z)</A>
+<B>Up:</B> <A NAME="tex2html26" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/index.html">Claerbout: Super resolution</A>
+<B> Previous:</B> <A NAME="tex2html20" HREF="https://sep-alumini.github.io/jon-research/sep/jon/superres/paper_html/node1.html">INTRODUCTION</A>
+<P><ADDRESS>
+Stanford Exploration Project<BR>
+Tue Mar 18 09:25:55 PST 1997
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Spectral Factorization by the Wilson algorithm</TITLE>
+<META NAME="description" CONTENT="Spectral Factorization by the Wilson algorithm">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/node1.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html3"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html1"
+ HREF="../../toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html4"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/node1.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html2"
+ HREF="../../toc_html/index.html">Table of Contents</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<P><H1 ALIGN=CENTER>Spectral Factorization by the Wilson algorithm</H1>
+<CENTER><STRONG>John Burg (as interpreted by JFC)
+<BR>
+<BR><A HREF=mailto:jon@sep.stanford.edu>jon@sep.stanford.edu</A></CENTER></STRONG>
+<P><P>
+Newton's iteration for square roots
+<A NAME="eqn:newton">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:newton">&#160;</A><IMG WIDTH="198" HEIGHT="38"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img1.gif"
+ ALT="\begin{displaymath}
+a_{t+1} \quad =\quad{1\over 2} \ \left( a_t \ +\ {s\over a_t} \right)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(1)</TD></TR>
+</TABLE>
+converges quadratically starting from any real initial guess <I>a<SUB>0</SUB></I> except zero.
+When <I>a<SUB>0</SUB></I> is negative,
+Newton's iteration converges to the negative square root.
+<P><P>
+Quadratic convergence means that the square of the error
+<IMG WIDTH="53" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img2.gif"
+ ALT="$a_t-\sqrt{s}$">at one iteration is proportional to the error at the next iteration
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=1 ALIGN="CENTER" NOWRAP><A NAME="eqn:quadconv">&#160;</A><A NAME="eqn:quadconv">&#160;</A><A NAME="eqn:quadconv">&#160;</A><IMG WIDTH="453" HEIGHT="20" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img3.gif"
+ ALT="\begin{eqnarray}
+a_{t+1} - \sqrt{s} \quad\sim\quad ( a_t-\sqrt{s})^2 
+\quad =\quad a_t^2 - 2 a_t \sqrt{s} + s \quad \gt \quad 0\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(2)</TD></TR>
+</TABLE>
+so, for example if the error is one significant digit at one iteration,
+at the next iteration it is two digits, then four, etc.
+We cannot use equation (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/index.html#eqn:quadconv">2</A>) in place of the Newton iteration itself,
+because it uses the answer <IMG WIDTH="20" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img4.gif"
+ ALT="$\sqrt{s}$"> to get the answer <I>a</I><SUB><I>t</I>+1</SUB>,
+and also we need the factor of proportionality.  Notice, however,
+if we take the factor to be 1/(2<I>a</I><SUB><I>t</I></SUB>),
+then <IMG WIDTH="20" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img4.gif"
+ ALT="$\sqrt{s}$"> cancels and
+equation (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/index.html#eqn:quadconv">2</A>) becomes itself the Newton iteration (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/index.html#eqn:newton">1</A>).
+<P><P>
+Another interesting feature of the Newton iteration is that
+all iterations (except possibly the initial guess)
+are above the ultimate square root.
+This is obvious from equation (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/index.html#eqn:quadconv">2</A>).
+<P><P>
+We can insert spectral functions in the Newton square-root iteration,
+for example <IMG WIDTH="30" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img5.gif"
+ ALT="$s(\omega)$"> and <IMG WIDTH="30" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img6.gif"
+ ALT="$a(\omega)$">.Where the first guess <I>a<SUB>0</SUB></I> happens to match <IMG WIDTH="20" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img4.gif"
+ ALT="$\sqrt{s}$">,it will match <IMG WIDTH="20" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img4.gif"
+ ALT="$\sqrt{s}$"> at all iterations.
+Something inspires Wilson to write the Newton iteration as
+<P>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="170" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img7.gif"
+ ALT="\begin{displaymath}
+2\ {a_{t+1}\over a_t} \quad =\quad1 \ +\ {s\over a_t^2}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+and then express the spectrum <IMG WIDTH="55" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img8.gif"
+ ALT="$S=\bar A A$"> as a <I>Z</I>-transform.
+<P><A NAME="eqn:wilson">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:wilson">&#160;</A><IMG WIDTH="398" HEIGHT="45"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img9.gif"
+ ALT="\begin{displaymath}
+{\bar A_{t+1}(1/Z) \over \bar A_t(1/Z)}
+\ +\ 
+{A_{t+1}(Z) \over A_t(Z)}
+\quad =\quad
+1 \ +\ {S(Z) \over \bar A_t(1/Z)\ A_t(Z)}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+<P>
+Now we are ready for the algorithm:
+Compute the right side of (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/index.html#eqn:wilson">4</A>)
+by polynomial division forwards and backwards and then add 1.
+Then abandon negative lags and take half of the zero lag.
+Now you have <I>A</I><SUB><I>t</I>+1</SUB>(<I>Z</I>) / <I>A</I><SUB><I>t</I></SUB>(<I>Z</I>).
+Multiply out (convolve) the denominator <I>A</I><SUB><I>t</I></SUB>(<I>Z</I>),
+and you have the desired result <I>A</I><SUB><I>t</I>+1</SUB>(<I>Z</I>).
+Iterate as long as you wish.
+<P><P>
+We show that <I>A</I><SUB><I>t</I>+1</SUB>(<I>Z</I>) is minimum phase:
+Both sides of (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/index.html#eqn:wilson">4</A>) are positive, as noted earlier.
+Both terms on the right are positive.
+Since the Newton iteration always overestimates,
+the 1 dominates the rightmost term.
+After masking off the negative powers of <I>Z</I> (and half the zero power),
+the right side of (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/index.html#eqn:wilson">4</A>) adds two wavelets.
+The 1/2 is wholly real,
+and hence its real part always dominates the real part of the rightmost term.
+Thus (after masking negative powers) the wavelet on
+the right side of  (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/index.html#eqn:wilson">4</A>) has a positive real part,
+so the phase cannot loop about the origin.
+This wavelet multiplies <I>A</I><SUB><I>t</I></SUB>(<I>Z</I>) to give the final wavelet <I>A</I><SUB><I>t</I>+1</SUB>(<I>Z</I>)
+and the product of two minimum-phase wavelets is minimum phase.
+<P><P>
+Claerbout is interested in factoring
+the Laplacian
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="304" HEIGHT="37"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img10.gif"
+ ALT="\begin{displaymath}
+S(Z) \quad =\quad-{1\over Z^{100}} - {1\over Z} + 4 -Z -Z^{100}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+It seems less confusing than the Kolmogoroff method,
+and so easier to teach.
+Furthermore, it might be better
+because we can think of
+upper and lower triangular matrices,
+instead of recursive filters.
+The advantage of the triangular matrices
+is that they embody time-variable filters.
+<P><P>
+Burg is interested in extending the Wilson algorithm to cross spectra.
+<P><P>
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><IMG WIDTH="601" HEIGHT="258"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/img11.gif"
+ ALT="\begin{displaymath}
+\bold A
+\quad =\quad
+\left[
+\begin{array}
+{cccccccccccc}
+ 1....
+ ...t&\cdot&\cdot&\cdot& -.6& -.2& 0& -.6& 1.8\\ \end{array}\right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+</TABLE>
+&nbsp;
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html5"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/node1.html#SECTION00010000000000000000">
+About this document ... </A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html3"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html1"
+ HREF="../../toc_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> <IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/prev_gr.gif">   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html4"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/wilson/paper_html/node1.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html2"
+ HREF="../../toc_html/index.html">Table of Contents</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+4/12/1998
+</ADDRESS>
+</BODY>
+</HTML>

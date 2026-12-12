@@ -1,0 +1,177 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Iteratively fitting models to data</TITLE>
+<META NAME="description" CONTENT="Iteratively fitting models to data">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node8.html">Geoestimation: empty bin example</A>
+<B> Up:</B> <A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">Multidimensional recursive filters via</A>
+<B> Previous:</B> <A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node6.html">Matrix view of the</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00025000000000000000">
+Iteratively fitting models to data</A>
+</H2>
+The basic formulation of a geophysical estimation problem
+consists of setting up
+<EM>two</EM>
+goals,
+one for data fitting,
+and the other for model shaping.
+With two goals, preconditioning is somewhat different.
+The two goals may be written as:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="116" HEIGHT="39" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img48.gif"
+ ALT="\begin{eqnarray}
+\bold 0 &\approx& \bold F \bold m - \bold d \\ \bold 0 &\approx& \bold A \bold m\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+which defines two residuals,
+a so-called ``data residual'' and a ``model residual'' that
+are usually minimized by conjugate-gradient, least-squares methods.
+<P><P>
+To fix ideas, let us examine a toy example.
+The data and the first three rows of the matrix below
+are random numbers truncated to integers.
+The model roughening operator <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img5.gif"
+ ALT="$\bold A$">is a first differencing operator times 100.
+<P>
+<P><P>
+<SMALL>
+<PRE>
+ d(m)     F(m,n)                                               iter     Norm
+ ---     ------------------------------------------------      ---- -----------
+  41.    -55. -90. -24. -13. -73.  61. -27. -19.  23. -55.        1 20.00396538
+  33.      8. -86.  72.  87. -41.  -3. -29.  29. -66.  50.        2 12.14780140
+ -58.     84. -49.  80.  44. -52. -51.   8.  86.  77.  50.        3  8.94393635
+   0.    100.   0.   0.   0.   0.   0.   0.   0.   0.   0.        4  6.04517126
+   0.   -100. 100.   0.   0.   0.   0.   0.   0.   0.   0.        5  2.64737511
+   0.      0.-100. 100.   0.   0.   0.   0.   0.   0.   0.        6  0.79238468
+   0.      0.   0.-100. 100.   0.   0.   0.   0.   0.   0.        7  0.46083349
+   0.      0.   0.   0.-100. 100.   0.   0.   0.   0.   0.        8  0.08301232
+   0.      0.   0.   0.   0.-100. 100.   0.   0.   0.   0.        9  0.00542009
+   0.      0.   0.   0.   0.   0.-100. 100.   0.   0.   0.       10  0.00000565
+   0.      0.   0.   0.   0.   0.   0.-100. 100.   0.   0.       11  0.00000026
+   0.      0.   0.   0.   0.   0.   0.   0.-100. 100.   0.       12  0.00000012
+   0.      0.   0.   0.   0.   0.   0.   0.   0.-100. 100.       13  0.00000000
+</PRE>
+</SMALL>
+<P><P>
+Notice at the tenth iteration,
+the residual suddenly plunges 4 significant digits.
+Since there are ten unknowns and the matrix is obviously full-rank,
+conjugate-gradient theory tells us to expect
+the exact solution at the tenth iteration.
+This is the first miracle of conjugate gradients.
+<P><P>
+The second miracle of conjugate gradients is exhibited below.
+The data and data fitting matrix are the same,
+but the model damping is simplified.
+<P><P>
+<SMALL>
+<PRE>
+ d(m)     F(m,n)                                               iter     Norm
+ ---     ------------------------------------------------      ----  ----------
+  41.    -55. -90. -24. -13. -73.  61. -27. -19.  23. -55.        1  3.64410686
+  33.      8. -86.  72.  87. -41.  -3. -29.  29. -66.  50.        2  0.31269890
+ -58.     84. -49.  80.  44. -52. -51.   8.  86.  77.  50.        3 -0.00000021
+   0.    100.   0.   0.   0.   0.   0.   0.   0.   0.   0.        4 -0.00000066
+   0.      0. 100.   0.   0.   0.   0.   0.   0.   0.   0.        5 -0.00000080
+   0.      0.   0. 100.   0.   0.   0.   0.   0.   0.   0.        6 -0.00000065
+   0.      0.   0.   0. 100.   0.   0.   0.   0.   0.   0.        7 -0.00000088
+   0.      0.   0.   0.   0. 100.   0.   0.   0.   0.   0.        8 -0.00000074
+   0.      0.   0.   0.   0.   0. 100.   0.   0.   0.   0.        9 -0.00000035
+   0.      0.   0.   0.   0.   0.   0. 100.   0.   0.   0.       10 -0.00000037
+   0.      0.   0.   0.   0.   0.   0.   0. 100.   0.   0.       11 -0.00000018
+   0.      0.   0.   0.   0.   0.   0.   0.   0. 100.   0.       12  0.00000000
+   0.      0.   0.   0.   0.   0.   0.   0.   0.   0. 100.       13  0.00000000
+</PRE>
+</SMALL>
+<P><P>
+Even though the matrix is full-rank,
+we see the residual drop about 6 decimal places after the third iteration!
+<P><P>
+Practitioners usually don't like the identity operator
+for model-shaping
+but they want the acceleration in convergence.
+These goals are reconciled by a change in variables
+also known as preconditioning.
+The new variables are
+<IMG WIDTH="60" HEIGHT="14" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img49.gif"
+ ALT="$\bold p=\bold A\bold m$">.The helix gives us a large family
+of invertable multidimensional roughening operators.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html91"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node8.html">Geoestimation: empty bin example</A>
+<B> Up:</B> <A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">Multidimensional recursive filters via</A>
+<B> Previous:</B> <A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node6.html">Matrix view of the</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+6/2/1998
+</ADDRESS>
+</BODY>
+</HTML>

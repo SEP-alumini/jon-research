@@ -1,0 +1,325 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Synopsis of oil industry seismology</TITLE>
+<META NAME="description" CONTENT="Synopsis of oil industry seismology">
+<META NAME="keywords" CONTENT=" ">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html24"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html18"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">Multidimensional recursive filters via</A>
+<B> Up:</B> <A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">Estimation theory in reflection</A>
+<B> Previous:</B> <A NAME="tex2html19"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">Estimation theory in reflection</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00010000000000000000">
+Synopsis of oil industry seismology</A>
+</H1>
+The international oil industry spends about $4 billion/year
+acquiring reflection seismic data.
+A large survey collects a terabyte (10<SUP>12</SUP>)
+of data which is computer processed
+to a pixel volume of (10<SUP>3</SUP>)<SUP>3</SUP>=10<SUP>9</SUP> bytes.
+At sea the energy source is usually an air gun while on land,
+the source is mostly buried dynamite,
+and sometimes, multiple trucks carrying sweep-frequency ground vibrators.
+At sea, a shot is fired every 10 seconds;
+echos are recorded along 6 km cables
+at about a thousand locations,
+each channel recording a signal of about 2000 floating point values.
+A typical marine survey contract whose result is shown in Figure 1,
+lasts a month or more and costs upward of $10M.
+<P><P><CENTER>
+<A NAME="fig:HGS">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/jon-research/sep/jon/optical/Gif/HGS.gif" width=450 ALT = "HGS"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/jon-research/sep/jon/optical/Gif/HGS.gif">HGS</A>
+<BR>
+Figure 1</STRONG> 
+	10 km earth reflectivity cube (ship magnified <IMG WIDTH="33" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img1.gif"
+ ALT="$100\times$">).
+	(courtesy GSI)
+<P>
+<BR>
+ <A HREF="../Gif/HGS_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P><P>
+Since the cost of solving a dense matrix grows
+as the cube of the number of unknowns
+and gets burdensome at about 10<SUP>3</SUP> unknowns,
+many approximations are necessary for the 10<SUP>9</SUP> unknowns in Figure 1.
+<P><P>
+Familiar formulas from inverse theory such as
+
+<P ALIGN="CENTER"><IMG WIDTH="137" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img2.gif"
+ ALT="\begin{displaymath}
+\hat{\bold m} = (\bold A'\bold A)^{-1}\bold A'\bold d\end{displaymath}"></P>
+or
+
+<P ALIGN="CENTER"><IMG WIDTH="137" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img3.gif"
+ ALT="\begin{displaymath}
+\hat{\bold m} = \bold A'(\bold A'\bold A)^{-1}\bold d\end{displaymath}"></P>
+must have the inverse matrix approximated
+by an identity, a diagonal, or a band matrix
+(hence industrial allergy to the word ``inversion'').
+Reality is that the images are created with weights and filters
+both before and after applying the adjoint, <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img4.gif"
+ ALT="$\bold A'$">.No one would ever express the basic operator <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img5.gif"
+ ALT="$\bold A$">as a matrix, for it would have 10<SUP>9+12</SUP> elements.
+<P><P>
+The most basic and widely used imaging techniques involve hyperbolas.
+An early stage of most data processing reduces the dimensionality
+of the data by stacking (summing over shot-receiver separation).
+The summing is done with time shifts
+(called Normal MoveOut (NMO) and Dip Moveout (DMO))
+that attempt to mimic zero-offset signals from the nonzero-offset ones.
+(Offset is the shot-receiver separation.)
+This enhances signal-to-noise ratio and reduces the data dimensionality
+to that of the final image cube, (10<SUP>3</SUP>)<SUP>3</SUP>.
+<P><P>
+An impulse response in the exploding-reflector model
+(see Figure 2)
+<P><CENTER>
+<A NAME="fig:expref">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/jon-research/sep/jon/optical/Gif/expref.gif" width=487 ALT = "expref"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/jon-research/sep/jon/optical/Gif/expref.gif">expref</A>
+<BR>
+Figure 2</STRONG> 
+	The exploding-reflector concept: Wrong, but a good start.
+	Says a collection of echo soundings from many unconnected shots
+	at all earth surface locations
+	is equivalent to a single thought experiment,
+	one where all reflectors explode at time t=0.
+	Need to scale time by a factor of two.
+<P>
+<BR>
+ <A HREF="../Gif/expref_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+is a point at (<I>x<SUB>0</SUB></I>,<I>y<SUB>0</SUB></I>,<I>z<SUB>0</SUB></I>) in the earth
+making a spherical wave 
+<P ALIGN="CENTER">
+<I>v<SUP>2</SUP>t<SUP>2</SUP></I>= (<I>z</I>-<I>z<SUB>0</SUB></I>)<SUP>2</SUP>+(<I>x</I>-<I>x<SUB>0</SUB></I>)<SUP>2</SUP>+(<I>y</I>-<I>y<SUB>0</SUB></I>)<SUP>2</SUP>
+</P>
+seen
+at the earth surface <I>z</I>=0 
+which is a hyperbola of revolution around the <I>t</I>-axis.
+The impulse response,
+a delta function on this hyperboloid,
+is a column vector in the earth response matrix <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img5.gif"
+ ALT="$\bold A$">.Our approximation to an inverse is the transpose matrix, or adjoint <IMG WIDTH="17" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img4.gif"
+ ALT="$\bold A'$">.Thus we sum all values on the hyperboloid to find
+each point in the earth at the location of the exploding reflector.
+Considering all points in the earth,
+this summing gives us the image of reflectivity in Figure 1.
+<P><P>
+Fourier transforms are useful over the time axis
+because the earth's velocity and reflectivity are time invariant.
+Unfortunately, the space axes are more troublesome
+because the velocity varies rapidly with depth and somewhat rapidly horizontally.
+<P><P>
+Before forming the reflectivity image cube of Figure 1,
+we need the earth velocity as a function of (<I>x</I>,<I>y</I>,<I>z</I>), since in reality
+we will need a traveltime function that is considerably more accurate
+than the constant velocity expression
+
+<P ALIGN="CENTER">
+<I>v<SUP>2</SUP>t<SUP>2</SUP></I>= <I>z<SUB>0</SUB></I><SUP>2</SUP>+(<I>x</I>-<I>x<SUB>0</SUB></I>)<SUP>2</SUP>+(<I>y</I>-<I>y<SUB>0</SUB></I>)<SUP>2</SUP>
+</P>.
+We often make the ``Dix approximation'' which (in 2-D) says that
+the observed data can be fit to the traveltime equation
+
+<P ALIGN="CENTER"><IMG WIDTH="141" HEIGHT="20"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img6.gif"
+ ALT="\begin{displaymath}
+t^2 = \tau^2 + h^2/v(\tau )^2\end{displaymath}"></P>
+where <I>h</I> is the offset and
+where <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img7.gif"
+ ALT="$\tau$"> is the vertical traveltime depth.
+To do this data fitting, we sum the CMP gather over this
+trajectory for many constant values of <I>v</I>
+and then for each <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img7.gif"
+ ALT="$\tau$">,select the maximum sum (actually, the maximum coherence).
+See Figure 3.
+<P><CENTER>
+<A NAME="fig:mutvel">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/jon-research/sep/jon/optical/Gif/mutvel.gif" width=487 ALT = "mutvel"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/jon-research/sep/jon/optical/Gif/mutvel.gif">mutvel</A>
+<BR>
+Figure 3</STRONG> 
+	A useful simplification from which to begin velocity analysis
+	is that the earth is nothing but horizontal layering.
+	We do better than that, by gathering all the signals with a given
+	Common MidPoint between the shot and the receiver (called a CMP gather)
+	and observe how the CMP data depends on offset <I>h</I>.
+	Left is a CMP gather (recorded signal as a function of (<I>h</I>,<I>t</I>)) and
+	right is the velocity scan (sum over <I>h</I> at different values of
+	velocity <I>v</I>).
+	We see that earth velocity increases with depth.
+<P>
+<BR>
+ <A HREF="../Gif/mutvel_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+The function <IMG WIDTH="29" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/img8.gif"
+ ALT="$v(\tau)$"> that emerges, estimates
+the Root Mean Square (RMS) integral of the earth's velocity from
+the surface to the reflector point beneath.
+Given these values of RMS velocity, differentiation
+gives us local velocity as a function of depth,
+and midpoint (horizontal location).
+<P><P>
+Most interpretors of reflection seismic data
+ignore the shear waves and handle the seismic data
+as though it were from a single scalar wave equation
+for the compressional waves.
+Thus you might expect that we would
+set up an inverse problem to seek the density and the velocity.
+This is not the case.
+We can find the reflectivity (impedance gradient)
+and velocity but not the density.
+Here is why:
+Our most unambiguous measurement is reflectivity between about 10-50 Hz.
+Our measurements of velocity do not measure velocity directly,
+but its integral from one significant reflector to a deeper one.
+See Figure <A HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node1.html#fig:rely">4</A>
+<P><CENTER>
+<A NAME="fig:rely">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/jon-research/sep/jon/optical/Gif/rely.gif" width=487 ALT = "rely"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/jon-research/sep/jon/optical/Gif/rely.gif">rely</A>
+<BR>
+Figure 4</STRONG> 
+	We measure velocity in a different spatial frequency band
+	than we measure reflectivity (impedance)
+	hence we cannot reliably determine density.
+	Because the bandwidth for velocity is so much lower
+	than for reflectivity,
+	it is more realistic for statistical estimation theory.
+<P>
+<BR>
+ <A HREF="../Gif/rely_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Where we are lucky,
+there are coherent reflectors almost everywhere,
+but the process of subtracting the integrated velocity
+from one layer to the next deeper one
+introduces so much error
+that our measurement of velocity must be regarded
+as having a scale significantly larger than the wavelengths of our
+10-50 Hz waves.
+Expressing the velocity as a function of vertical travel time,
+the bandwidth of our velocity measurements is well below 10 Hz.
+Thus we measure reflectivity from 10-50 Hz and velocity below 10 Hz,
+so we cannot divide the velocity out of the impedance to find the density.
+Reflectivity gives us shapes of objects but tells us little about what they are made from.
+For this we study polarity and amplitude versus angle,
+but these are not especially reliable.
+Where possible we use logs of a not-too-distant well.
+<P><P>
+Some smaller problems that some geophysicists attack with inverse theory are:
+(1) suppress strong multiple reflections
+(2) estimate large lateral velocity changes in the shallow weathered layers.
+(3) interpolate spatially aliased data.
+<P><P>
+Our most exciting advance for the coming decade promises to be
+what we grandly call 4-D,
+what in reality is merely subtracting 3-D
+surveys done about a year apart.
+In several pilot studies,
+4-D has given a reliable indication
+of where the fluid pressure has changed because of gas going
+in or out of solution with the liquid.
+It is the key to hydrocarbon reservoir delineation and management.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html24"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html18"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/node2.html">Multidimensional recursive filters via</A>
+<B> Up:</B> <A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">Estimation theory in reflection</A>
+<B> Previous:</B> <A NAME="tex2html19"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/optical/paper_html/index.html">Estimation theory in reflection</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+6/2/1998
+</ADDRESS>
+</BODY>
+</HTML>

@@ -1,0 +1,201 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>The exponential of a causal is causal.</TITLE>
+<META NAME="description" CONTENT="The exponential of a causal is causal.">
+<META NAME="keywords" CONTENT="factoring, spectra, crosscorrelation, 3-D">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node3.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node1.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node3.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html19"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node3.html">Code for crosscorrelation factorization</A>
+<B> Up:</B> <A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">Factorization of cross spectra</A>
+<B> Previous:</B> <A NAME="tex2html20"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node1.html">Level-phase functions</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00002000000000000000">
+The exponential of a causal is causal.</A>
+</H2>
+Begin with a causal filter response <I>c</I><SUB><I>t</I></SUB> and its associated <I>C</I>(<I>Z</I>).
+The <I>Z</I>-transform <I>C</I>(<I>Z</I>) could be evaluated,
+giving a complex value for each real <IMG WIDTH="10" HEIGHT="8" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/img7.gif"
+ ALT="$\omega$">.This complex value could be exponentiated to get another value, say
+<A NAME="eqn:exp">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:exp">&#160;</A><IMG WIDTH="182" HEIGHT="22"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/img13.gif"
+ ALT="\begin{displaymath}
+ B(Z(\omega )) \quad = \quad e^{C(Z(\omega ))}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(3)</TD></TR>
+</TABLE>
+Next, we could inverse transform <IMG WIDTH="59" HEIGHT="18" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/img14.gif"
+ ALT="$B(Z(\omega ))$"> back to <I>b</I><SUB><I>t</I></SUB>.
+We will prove the amazing fact that <I>b</I><SUB><I>t</I></SUB> must be causal too.
+<P><P>
+First notice that if <I>C</I>(<I>Z</I>) has no negative powers of <I>Z</I>,
+then <I>C</I>(<I>Z</I>)<SUP>2</SUP> does not either.
+Likewise for the third power or any positive integer power,
+or sum of positive integer powers.
+Now recall the basic power-series definition of the exponential
+function:
+<A NAME="eqn:exp.series">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:exp.series">&#160;</A><IMG WIDTH="427" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/img15.gif"
+ ALT="\begin{displaymath}
+e^x \quad = \quad1 + x
++ {x^2 \over 2}
++ {x^3 \over 2 \cdot ...
+ ...dot 3 \cdot 4}
++ {x^5 \over 2 \cdot 3 \cdot 4 \cdot 5}
++ \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(4)</TD></TR>
+</TABLE>
+Including equation (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node2.html#eqn:exp">3</A>) gives the
+exponential of a causal:
+<A NAME="_exp_causal_">&#160;</A><A NAME="eqn:expc">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:expc">&#160;</A><IMG WIDTH="531" HEIGHT="40"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/img16.gif"
+ ALT="\begin{displaymath}
+B(Z) \quad = \quad
+e^{C(Z)} \quad = \quad1 + C(Z)
++ {C(Z)^2 ...
+ ...^3 \over 2 \cdot 3}
++ {C(Z)^4 \over 2 \cdot 3 \cdot 4}
++ \cdots\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(5)</TD></TR>
+</TABLE>
+Each term in the infinite series corresponds to a causal response,
+so the sum, <I>b</I><SUB><I>t</I></SUB>, is causal.
+The factorials in the denominators
+assure us that the power series always converges,
+i.e.,&nbsp;it is finite for any finite <I>x</I>.)
+The inverse wavelet to <I>B</I>(<I>Z</I>) is also causal
+because it is <I>e</I><SUP>-<I>C</I>(<I>Z</I>)</SUP>.
+(Unfortunately the words ``minimum phase'' distract people
+from the equivalent property of genuine interest,
+that the causal wavelet has a causal inverse
+so we can use feedback filters.)
+<P><P>
+Putting one polynomial into another or one infinite series
+into another is an onerous task, even if it does lead to a wavelet
+that is exactly causal.
+In practice we do operations that are conceptually the same,
+but for speed we do them with discrete Fourier transforms.
+The disadvantage is periodicity,
+i.e.,&nbsp;negative times are represented computationally like
+negative frequencies.
+Negative times are the last half of the elements of a vector,
+so there can be some blurring of late times into negative ones.
+The subroutine we will use for Fourier transformation is <TT>fts()</TT>
+<P><PRE>
+subroutine fts( signi, nx, rr )
+#   complex fourier transform.  if (signi&gt;0) scale = 1; else scale=1/nx
+#
+#                      nx          signi*2*pi*i*(j-1)*(k-1)/nx
+#   rr(k)  =  scale * sum rr(j) * e
+#                     j=1             for k=1,2,...,nx=2**integer
+#
+integer nx, i, j, k, m, istep, pad2
+real    signi, arg
+complex rr(nx), cmplx, cw, cdel, ct
+if( nx != pad2(nx) )    call erexit('fts: nx not a power of 2')
+if( signi &lt; 0.)
+	do i= 1, nx
+		rr(i) = rr(i) / nx
+j = 1;  k = 1
+do i= 1, nx {
+        if (i&lt;=j) { ct = rr(j); rr(j) = rr(i); rr(i) = ct }
+        m = nx/2
+        while (j&gt;m && m&gt;1) { j = j-m; m = m/2 }         # "&&" means .AND.
+        j = j+m
+        }
+repeat {
+        istep = 2*k;   cw = 1.;   arg = signi*3.14159265/k
+        cdel = cmplx( cos(arg), sin(arg))
+        do m= 1, k {
+                do i= m, nx, istep
+                        { ct=cw*rr(i+k);  rr(i+k)=rr(i)-ct;  rr(i)=rr(i)+ct }
+                cw = cw * cdel
+                }
+        k = istep
+        if(k&gt;=nx) break
+	}
+return; end
+</PRE>
+<P><PRE>
+integer function pad2( n )
+integer n
+pad2 = 1
+while( pad2 &lt; n )
+        pad2 = pad2 * 2 
+return; end
+</PRE>
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html27"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node3.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html25"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html19"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node1.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html28"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node3.html">Code for crosscorrelation factorization</A>
+<B> Up:</B> <A NAME="tex2html26"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">Factorization of cross spectra</A>
+<B> Previous:</B> <A NAME="tex2html20"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node1.html">Level-phase functions</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+1/13/1998
+</ADDRESS>
+</BODY>
+</HTML>

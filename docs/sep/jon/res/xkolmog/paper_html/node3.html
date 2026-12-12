@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Code for crosscorrelation factorization</TITLE>
+<META NAME="description" CONTENT="Code for crosscorrelation factorization">
+<META NAME="keywords" CONTENT="factoring, spectra, crosscorrelation, 3-D">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node4.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node2.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node4.html">
+</HEAD>
+<BODY >
+<!--Navigation Panel-->
+<A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html29"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node4.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">Factorization of cross spectra</A>
+<B> Previous:</B> <A NAME="tex2html30"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node2.html">The exponential of a</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00003000000000000000">
+Code for crosscorrelation factorization</A>
+</H2>
+The code below will factor the polynomial
+( 2/<I>Z</I> + 7 + 3<I>Z</I>)
+into its two factors
+(3+1/<I>Z</I>)(2+<I>Z</I>)
+except for a scale factor which is indeterminate.
+Choosing to set <I>u<SUB>0</SUB></I>=0
+leads to the interesting factorization
+( 2/<I>Z</I> + 7 + 3<I>Z</I>)/6 = (1+1/(3<I>Z</I>)) (1+<I>Z</I>/2)
+where the scale is chosen so the coefficient of <I>Z<SUP>0</SUP></I> is 1
+(a convenience when you have factored a band matrix
+into two parts, and plan polynomial division for back substitution).
+Being based on fast FT,
+the work space size, <TT>n</TT>, must be a power of 2.
+Periodicity of FT requires
+that one side of the crosscorrelation is at
+the beginning of <TT>rr(:)</TT> while the other side is at the end.
+A test case for ( 2/<I>Z</I> + 7 + 3<I>Z</I>) is:
+<P><P>
+<P><PRE>
+         rr( n)  =  2.        # first negative lag
+         rr( 1)  =  7.        # zero lag
+         rr( 2)  =  3.        # first positive lag
+</PRE>
+<P><P>
+<P><PRE>
+subroutine crossfac( n, rr, aa, bb)  # Crosscorrelation factorization.
+integer i,           n               # input: rr= crosscorrelation (destroyed)
+complex rr(n), aa(n), bb(n)          # output: aa and bb are minimum phase.
+call fts(  1., n, rr)                         # make spectrum
+rr = clog( rr )                               # log spectrum
+call fts( -1., n, rr)                         # back into time domain.  
+rr(1) = 0.                                    # Normalize coef of Z^0
+aa = rr
+bb = rr
+do i= 2, n/2 {  bb(i)     = 0.                # Erase positive times.
+                aa(n-i+2) = 0.                # Erase negative times.
+                }                             # Halve both zero and Nyquist.
+aa(1) = aa(1)/2.;    aa(1+n/2) = aa(1+n/2)/2.
+bb(1) = bb(1)/2.;    bb(1+n/2) = bb(1+n/2)/2.
+call fts( +1., n, aa)                         # back to frequency
+call fts( +1., n, bb)
+bb = cexp(  conjg( bb))                       # conjugate reverses time.
+aa = cexp(         aa )
+call fts( -1., n, aa)                         # minimum-phase wavelet.
+call fts( -1., n, bb)                         # MP wavelet for anticausal.
+return; end
+</PRE>
+<P><P>
+To avoid any ambiguity,
+here is my test case for complex-valued coefficients:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=3 ALIGN="CENTER" NOWRAP><IMG WIDTH="453" HEIGHT="74" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/img17.gif"
+ ALT="\begin{eqnarray}
+e^A &=& 2+Z \\ e^B &=& 3+iZ \\ R \quad = \quad e^U &=& e^{\overline{B}(1/Z)+A(Z)} \quad = \quad-2i/Z +(6-i)+3Z\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(6)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(7)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+with an output of
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><IMG WIDTH="128" HEIGHT="47" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/img18.gif"
+ ALT="\begin{eqnarray}
+e^A &=& 1+Z/2 \\ e^B &=& 1+iZ/3 \end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+For this case I found the errors are less than 1%
+when <TT>n=8</TT>.
+Generally, the larger the dynamic range of |<I>R</I>| on the unit circle
+the greater the need for a higher <TT>n</TT>.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html37"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node4.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html35"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html29"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node2.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html38"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node4.html">About this document ...</A>
+<B> Up:</B> <A NAME="tex2html36"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/index.html">Factorization of cross spectra</A>
+<B> Previous:</B> <A NAME="tex2html30"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/res/xkolmog/paper_html/node2.html">The exponential of a</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+1/13/1998
+</ADDRESS>
+</BODY>
+</HTML>

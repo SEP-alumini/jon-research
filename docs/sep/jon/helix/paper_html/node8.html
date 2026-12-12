@@ -1,0 +1,237 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>GEOESTIMATION: EMPTY BIN EXAMPLE</TITLE>
+<META NAME="description" CONTENT="GEOESTIMATION: EMPTY BIN EXAMPLE">
+<META NAME="keywords" CONTENT="helix, imaging, signal-processing, inversion, estimation, recursion">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node9.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node9.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html95"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node9.html">FURTHER APPLICATIONS</A>
+<B> Up:</B> <A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/index.html">Multidimensional recursive filters via</A>
+<B> Previous:</B> <A NAME="tex2html87"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node7.html">Matrix view of the</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00070000000000000000">
+GEOESTIMATION: EMPTY BIN EXAMPLE</A>
+</H1>
+The basic formulation of a geophysical estimation problem
+consists of setting up two goals,
+one for data fitting,
+and the other for model smoothing.
+We have data <IMG WIDTH="9" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img45.gif"
+ ALT="$\bold d$">,a map or model <IMG WIDTH="15" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img46.gif"
+ ALT="$\bold m$">,a transformation <IMG WIDTH="11" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img47.gif"
+ ALT="$\bold L$">,and a roughening filter <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img48.gif"
+ ALT="$\bold A$">,like the gradient <IMG WIDTH="13" HEIGHT="12" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img49.gif"
+ ALT="$\nabla$"> or the helix derivative <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img27.gif"
+ ALT="$\bold H$">.The two goals may be written as:
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:fitbin">&#160;</A><A NAME="eqn:rufmod">&#160;</A><A NAME="eqn:fitbin">&#160;</A><A NAME="eqn:rufmod">&#160;</A><A NAME="eqn:rufmod">&#160;</A><A NAME="eqn:fitbin">&#160;</A><IMG WIDTH="182" HEIGHT="39" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img50.gif"
+ ALT="\begin{eqnarray}
+\bold 0 &\approx& \bold r \quad = \quad\bold L \bold m - \bold d \\ 
+\bold 0 &\approx& \bold x \quad = \quad\bold A \bold m\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(13)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(14)</TD></TR>
+</TABLE>
+which defines two residuals,
+a data residual <IMG WIDTH="7" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img23.gif"
+ ALT="$\bold r$">,and a model residual <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img51.gif"
+ ALT="$\bold x$">, which
+are usually minimized by iterative conjugate-gradient, least-squares methods.
+A common case is ``minimum wiggliness''
+when <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img48.gif"
+ ALT="$\bold A$"> is taken to be the gradient operator.
+The gradient is not invertable so we cannot precondition with its inverse.
+On the other hand,
+since <IMG WIDTH="179" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img52.gif"
+ ALT="$-\nabla^2 = \bf div \cdot grad = H'H$">,taking <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img48.gif"
+ ALT="$\bold A$"> to be the helix derivative <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img27.gif"
+ ALT="$\bold H$">,we can invert <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img48.gif"
+ ALT="$\bold A$"> and proceed with the preconditioning:
+We change the free variable in the
+fitting goals from <IMG WIDTH="15" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img46.gif"
+ ALT="$\bold m$"> to <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img51.gif"
+ ALT="$\bold x$">(by inverting (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node8.html#eqn:rufmod">14</A>))
+with <IMG WIDTH="76" HEIGHT="14" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img53.gif"
+ ALT="$\bold m = \bold A^{-1} \bold x$">and substituting into both goals getting new goals
+
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ROWSPAN=2 ALIGN="CENTER" NOWRAP><A NAME="eqn:sergey">&#160;</A><A NAME="eqn:simpdamp">&#160;</A><A NAME="eqn:sergey">&#160;</A><A NAME="eqn:simpdamp">&#160;</A><A NAME="eqn:simpdamp">&#160;</A><A NAME="eqn:sergey">&#160;</A><IMG WIDTH="143" HEIGHT="42" ALIGN="" ALIGN="middle"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img54.gif"
+ ALT="\begin{eqnarray}
+\bold 0 &\approx& \bold L \bold A^{-1} \bold x - \bold d \\ 
+\bold 0 &\approx& \bold x\end{eqnarray}"></TD>
+<TD ALIGN="CENTER">(15)</TD></TR>
+<TR><TD></TD><TD ALIGN="CENTER">(16)</TD></TR>
+</TABLE>
+In my experience,
+iterative solvers find convergence much more quickly
+when the free variable is the roughened map <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img51.gif"
+ ALT="$\bold x$">rather than the map <IMG WIDTH="15" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img46.gif"
+ ALT="$\bold m$"> itself.
+<P><P>
+Figure <A HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node8.html#fig:seapef">7</A> (left) shows ocean depth
+measured by a Seabeam apparatus.
+<P><CENTER>
+<A NAME="fig:seapef">&#160;</A>
+<TABLE BORDER>
+<TD><IMG SRC = "https://sep-alumini.github.io/jon-research/sep/jon/helix/Gif/seapef.gif" width=450 height=225 ALT = "seapef"></TD>
+</TABLE>
+<STRONG><A HREF = "https://sep-alumini.github.io/jon-research/sep/jon/helix/Gif/seapef.gif">seapef</A>
+<BR>
+Figure 7</STRONG> 
+	Filling empty bins with a prediction-error filter.
+<P>
+<BR>
+ <A HREF="../Gif/seapef_view.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="view"
+ SRC="http://sepwww.stanford.edu/latex2html/view.gif"></A>
+</CENTER></P>
+<P>
+Locations not surveyed are evident as the homogeneous gray area.
+Using a process akin to ``blind deconvolution'' a
+2-D prediction error filter <IMG WIDTH="13" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img48.gif"
+ ALT="$\bold A$"> is found.
+Then missing data values are estimated and shown on the right.
+Preconditioning with the helix speeded this estimation by a factor of about 30.
+The figure required a few seconds of calculation for about 10<SUP>5</SUP> unknowns.
+<P><P>
+Here is how I came to the helix:
+For estimation theory to be practical in reflection seismology,
+I felt I needed a faster solution to simple problems
+like the Seabeam empty-bin problem.
+To test the idea of a preconditioner
+using two-dimensional polynomial division,
+I first coded it with the ``1.0'' in the corner.
+Then when I tried to put the ``1.0'' on the side where it belongs
+(see (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node5.html#eqn:2dpef">6</A>)),
+I could not adequately initialize the filter at the boundaries
+until I came upon the idea of the helix.
+I had never set out to solve the problem
+of stability of multidimensional feedback filtering
+(which I believed to be impossibly difficult).
+Serendipity.
+<P><P>
+This example suggests that the
+philosophy of image creation by optimization
+has a dual orthonormality:
+First, Gauss (and common sense) tells us that the data residuals
+should be roughly equal in size.  Likewise in Fourier space
+they should be roughly equal in size, which means they should
+be roughly white, i.e. orthonormal.
+(I use the word ``orthonormal''
+because white means the autocorrelation is an impulse,
+which means the signal is statistically orthogonal
+to shifted versions of itself.)
+Second,
+to speed convergence of iterative methods,
+we need a whiteness, another orthonormality, in the solution.
+The map image, the physical function that we seek, might
+not be itself white, so we should solve first for another variable,
+the whitened map image, and as a final step,
+transform it to the ``natural colored'' map.
+<P><P>
+Often geophysicists create a preconditioning matrix <IMG WIDTH="12" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img55.gif"
+ ALT="$\bold B$">by inventing columns that ``look like'' the solutions that they seek.
+Then the space <IMG WIDTH="9" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img51.gif"
+ ALT="$\bold x$"> has many fewer components
+than the space of <IMG WIDTH="15" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/img46.gif"
+ ALT="$\bold m$">.This approach is touted as a way of introducing
+geological and geophysical prior information into the solution.
+Indeed, it strongly imposes the form of the solution.
+This approach is more like ``curve fitting'' than ``inversion.''
+My preferred approach is
+not to invent the columns of the preconditioning matrix,
+but to estimate the prediction-error filter of the model and use its inverse.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html94"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node9.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html92"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html95"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node9.html">FURTHER APPLICATIONS</A>
+<B> Up:</B> <A NAME="tex2html93"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/index.html">Multidimensional recursive filters via</A>
+<B> Previous:</B> <A NAME="tex2html87"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/helix/paper_html/node7.html">Matrix view of the</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+10/23/1998
+</ADDRESS>
+</BODY>
+</HTML>

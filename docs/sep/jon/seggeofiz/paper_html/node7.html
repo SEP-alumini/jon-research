@@ -1,0 +1,170 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>Matrix view of the helix</TITLE>
+<META NAME="description" CONTENT="Matrix view of the helix">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.css">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node8.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html83"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node8.html">GEOESTIMATION: EMPTY BIN EXAMPLE</A>
+<B> Up:</B> <A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">FINITE DIFFERENCES ON A</A>
+<B> Previous:</B> <A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">FINITE DIFFERENCES ON A</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H2><A NAME="SECTION00061000000000000000">
+Matrix view of the helix</A>
+</H2>
+Finally, let us look at the helix from the view of matrices
+and numerical analysis.
+This is not easy because the matrices are so large.
+Discretize the (<I>x</I>,<I>y</I>)-plane to an <IMG WIDTH="51" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img39.gif"
+ ALT="$N\times M$"> array
+and pack the array into a vector of <IMG WIDTH="51" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img39.gif"
+ ALT="$N\times M$"> components.
+Likewise pack the Laplacian operator <IMG WIDTH="62" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img40.gif"
+ ALT="$\partial_{xx}+\partial_{yy}$">into a matrix.
+For a <IMG WIDTH="34" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img41.gif"
+ ALT="$4\times 3$"> plane, that matrix is shown in equation (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html#eqn:huge">11</A>).
+<A NAME="eqn:huge">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:huge">&#160;</A><IMG WIDTH="1014" HEIGHT="2059"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img42.gif"
+ ALT="\begin{displaymath}
+-\ \nabla^2 \quad = \quad
+\begin{array}
+{\vert rrrr\vert rrr...
+ ...& \cdot & \cdot & -1 & 4
+\\ &&&& &&&& &&& \\  \hline\end{array}\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(11)</TD></TR>
+</TABLE>
+<P><P>
+The two-dimensional matrix of coefficients for the Laplacian operator
+is shown in (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html#eqn:huge">11</A>),
+where,
+on a Cartesian space, <I>h</I>=0,
+and in the helix geometry, <I>h</I>=-1.
+(A similar partitioned matrix arises from packing
+a cylindrical surface into a <IMG WIDTH="34" HEIGHT="11" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img41.gif"
+ ALT="$4\times 3$"> array.)
+Notice that the partitioning becomes transparent for the helix, <I>h</I>=-1.
+With the partitioning thus invisible, the matrix
+simply represents one-dimensional convolution
+and we have an alternative analytical approach,
+one-dimensional Fourier Transform.
+We often need to solve sets of simultaneous equations
+with a matrix similar to (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html#eqn:huge">11</A>).
+The method we use is triangular factorization.
+<P>
+Although the autocorrelation <IMG WIDTH="7" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img23.gif"
+ ALT="$\bold r$"> has mostly zero values,
+the factored autocorrelation <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img21.gif"
+ ALT="$\bold h$"> from (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html#eqn:lapfacrow">8</A>)
+has a great number of nonzero terms,
+but fortunately they seem to be converging rapidly (in the middle)
+so truncation (of the middle coefficients) seems reasonable.
+I wish I could show you a larger matrix, but all I can do is to pack
+the signal <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img21.gif"
+ ALT="$\bold h$"> into shifted columns of
+a lower triangular matrix <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> like this:
+<A NAME="eqn:lapfacmat">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:lapfacmat">&#160;</A><IMG WIDTH="568" HEIGHT="1045"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img43.gif"
+ ALT="\begin{displaymath}
+\bold H \ = \ \
+\left[
+\begin{array}
+{rrrrrrrrrrrr}
+ 1.8&\cd...
+ ...ot&\cdot&\cdot&\cdot& -.6& -.2& 0.0& -.6& 1.8\end{array}\right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(12)</TD></TR>
+</TABLE>
+If you will allow me some truncation approximations,
+I now claim that the laplacian represented by the
+matrix in equation (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html#eqn:huge">11</A>)
+is factored into two parts
+<IMG WIDTH="183" HEIGHT="85" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img44.gif"
+ ALT="$-\nabla^2 =\bold H'\bold H$">which are upper and lower triangular matrices
+whose product forms the autocorrelation seen in (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html#eqn:huge">11</A>).
+Recall that triangular matrices
+allow quick solutions of simultaneous equations by backsubstitution.
+That is what we do with our
+deconvolution program.
+<P><HR>
+<!--Navigation Panel-->
+<A NAME="tex2html85"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node8.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html83"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html79"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html86"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node8.html">GEOESTIMATION: EMPTY BIN EXAMPLE</A>
+<B> Up:</B> <A NAME="tex2html84"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">FINITE DIFFERENCES ON A</A>
+<B> Previous:</B> <A NAME="tex2html80"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html">FINITE DIFFERENCES ON A</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+5/21/1998
+</ADDRESS>
+</BODY>
+</HTML>

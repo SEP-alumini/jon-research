@@ -1,0 +1,1279 @@
+
+
+\title{Multidimensional recursive filters via a helix}
+%\label{paper:hlx}
+
+\keywords{helix, imaging, signal-processing, inversion, estimation, recursion}
+\email{jon@geo.stanford.edu.
+        \ \
+	http://sepwww.stanford.edu/sep/jon/helix.ps 
+        \ \
+%	Announced through NA Digest (electronic),
+%	February 1, 1998, Volume 98:04.
+%	Submitted to Geophysics, January, 1998.
+%	Presented as poster S32A-11 at the meeting of the
+%	American Geophysical Union in San Francisco on December 10, 1997.
+%	Previously presented at the August 3-7, 1997 summer research workshop
+%	of the Society of Exploration Geophysics in Vail, CO.
+%	This paper published in paper at \cite{geofizhelix}.
+	Previously presented at the May 11-14, 1997 meeting of the sponsors
+        of the Stanford Exploration Project.
+        }
+
+\author{Jon Claerbout
+% \\ (presented at the SEG research workshop, Vail, CO, August 3-7, 1997)
+	}
+
+\def\eq{\quad = \quad}
+
+
+\ABS{
+Wind a wire onto a cylinder to create a helix.
+%A wire is coiled into a helix whose surface is a cylinder.
+I show that a filter on the 1-D space of the wire
+mimics a 2-D filter on the cylindrical surface.
+Thus 2-D convolution can be done with a 1-D convolution program.
+I show some examples of 2-D recursive filtering
+(also called 2-D deconvolution or 2-D polynomial division).
+In 2-D as in 1-D, the computational advantage of recursive filters
+is the speed with which they propagate information over long distances.
+%
+We can estimate 2-D prediction-error filters (PEFs),
+that are assured of being stable for 2-D recursion.
+Such 2-D and 3-D recursions are general-purpose preconditioners
+that vastly speed the solution
+of a wide class of geophysical estimation problems.
+The helix transformation also enables us the
+partial-differential equation of wave extrapolation
+as though it was an ordinary-differential equation.
+}
+
+\section{INTRODUCTION}
+This paper (condensed in \cite{geofizhelix}) introduces
+and expounds a basic principle
+that promises wide-ranging practical applications:
+A multiple-dimensional Cartesian space
+can very often be analyzed as a one-dimensional space.
+Many geophysical image and volumetric estimation problems
+appear to be multidimensional,
+but actually they can be handled much more simply.
+The idea is to use the helical coordinate system.
+This paper concentrates on explaining the helix idea
+and it concludes by pointing towards applications
+in 3-D migration, velocity estimation, and antialiasing.
+
+\par
+To see the tip of the iceberg, consider this example:
+On a two-dimensional Cartesian mesh, the function
+$\left[
+        \begin{array}{rr}
+        1 & 1 \\
+        1 & 1
+        \end{array}
+ \right]
+$
+\par\noindent
+has the autocorrelation
+$\left[
+        \begin{array}{rrr}
+        1 & 2 & 1\\
+        2 & 4 & 2\\
+        1 & 2 & 1
+        \end{array}
+ \right]
+$.
+\par\noindent
+Likewise, on a one-dimensional Cartesian mesh,
+\par\noindent
+the function $ \bold b = ( 1,1,0,0, \cdots, 0, 1,1) $
+\par\noindent
+has the autocorrelation
+$ \bold r = ( 1,2,1,0,\cdots,0,2,4,2,0,\cdots,1,2,1)$.
+\par\noindent
+The numbers in the one-dimensional world are identical
+with the numbers in the two-dimensional world!
+This correspondence is no accident.
+
+
+\par
+The correspondence between 2-D and 1-D is not merely a mapping
+between the 2-D and 1-D spaces and autocorrelations in those spaces.
+It is also a correspondence for filtering.
+Figure \ref{fig:diamond} shows some two-dimensional shapes
+that are convolved together.
+The left panel shows an impulse-response function,
+the center shows some impulses,
+and the right shows the superposition of responses.
+\activeplot{diamond}{width=6in,height=2.0in}{} {
+        Two-dimensional convolution
+        (as performed in one dimension).
+        }
+A surprising, indeed amazing, fact is that
+Figure \ref{fig:diamond} was not computed with a two-dimensional
+convolution program.
+It was computed with a one-dimensional computer program.
+It could have been done with anybody's one-dimensional convolution program,
+either in the time domain or in the Fourier domain.
+This magical trick is done with the helical coordinate system.
+
+
+\par
+The correspondences above are not limited to two dimensions.
+They also link multidimensional space to one-dimensional space.
+Although we can perform multidimensional filtering and spectral
+operations in one dimension, the gain is only conceptual.
+The cost is the same.
+
+\par
+Breakthroughs arise, however,
+in concept and in computation when we inspect deconvolution,
+known to engineers as feedback filtering or recursive filtering,
+known to numerical analysts as back substitution,
+and known to physicists as finite differences
+for partial-differential equations
+(in Cartesian coordinates).
+Recursion is a powerful operation
+but it can be dangerous.
+With recursion, stability
+always needs to be considered.
+Multidimensional recursion would be devoid of power
+without stability theory and the useful techniques that go with it.
+Fortunately, the correspondence between
+one and many dimensions gives us the needed stability theory and techniques.
+
+
+\section{THE HELIX FILTERING IDEA}
+
+Computational work on a 2-D Cartesian mesh
+sometimes requires a Fourier transform on one of the axes.
+A byproduct is that the original plane becomes a cylinder---no real
+problem when the diameter of the cylinder is large enough.
+The helix idea involves a similar compromise.
+Take the Cartesian mesh to be a collection of columns.
+Instead of connecting the bottom of each column to its top
+getting a cylinder,
+the helix connects the bottom of one column to the top of the next.
+The columns all connect into a supercolumn, a one-dimensional space.
+The mesh can be parameterized either as a 1-D space or as a 2-D space.
+The first surprising thing is what the helix does to convolutions
+and partial differential equations.
+
+
+A basic idea of filtering, be it in one dimension, two dimensions, or more,
+is that you have some filter coefficients (finite-differencing star)
+and some sampled data;
+you pass the filter over the data;
+at each location you find an output by crossmultiplying
+the filter coefficients times the underlying data and then summing the terms.
+Figure \ref{fig:sergey-helix} shows
+a helical mesh for 2-D data on a cylinder.
+%\activesideplot{sergey-helix}{width=3in}{} {
+\activeplot{sergey-helix}{width=5.0in}{} {
+        Filtering on a helix.
+        The same filter coefficients overlay the same data values
+        if the 2-D coils are unwound into 1-D strips.
+        }
+Darkened squares depict a 2-D filter shaped like the Laplacian operator.
+The input data, the filter, and the output data are all on helical meshes
+all of which could be unrolled into linear strips.
+A compact 2-D filter like a Laplacian,
+on a helix is a sparse 1-D filter having long empty gaps.
+
+\par
+Since the values output from filtering can be computed
+in any order, we can slide the filter coil
+over the data coil in any direction.
+The order that you produce the outputs is irrelevant.
+You could compute the results in parallel.
+We could, however, slide the filter over the data in the screwing order
+that a nut passes over a bolt.
+The screw order is the same order that would be used
+if we were to unwind the coils into one-dimensional strips
+and convolve them across one another.
+The same filter coefficients overlay the same data values
+if the 2-D coils are unwound into 1-D strips.
+We can do 2-D convolution with a 1-D convolution program.
+
+\par
+Convolution creates an output $q_t$ from an input $p_t$ and a filter $b_\tau$
+with
+\begin{equation}
+	\label{eqn:convolution}
+q_t \quad =\quad p_t + \sum_{\tau>0} b_\tau p_{t-\tau}
+\end{equation}
+(I use the convention that $b_0=1.0$).
+Deconvolution (polynomial division)
+can undo convolution (polynomial multiplication) by backsolving,
+by simply rearranging the terms
+\begin{equation}
+	\label{eqn:deconvolution}
+p_t \quad =\quad q_t - \sum_{\tau>0} b_\tau p_{t-\tau}
+\end{equation}
+Deconvolution is recursive filtering.
+Recursive filter outputs cannot be computed in parallel,
+but must be computed sequentially
+as in one dimension, namely,
+in the order that the nut
+screws on the bolt
+(because an ordinary filter makes outputs from
+past {\it inputs} whereas a recursive filter makes them from
+past {\it outputs}).
+
+\par
+Recursive filtering sometimes solves big problems with astonishing speed.
+It can propagate energy rapidly for long distances.
+Unfortunately, recursive filtering can also be unstable.
+The most interesting case, near resonance, is also near instability.
+There is an old textbook literature
+e.g.~Claerbout \shortcite{fgdp} or \shortcite{pvi}
+with extensive technology
+for recursive filtering in one dimension.
+The helix allows us to apply that technology to two (and more) dimensions.
+It is a wonderful insight.
+We could not previously do 2-D deconvolution
+because we had no stability theory for it.
+We cannot simply use polynomial division
+to undo the 2-D Laplacian operator for example,
+because the output will diverge.
+Poles and zeros tell us about 1-D stability but
+we don't have them for 2-D polynomials.
+
+\par
+In 3-D we simply append one plane after
+another (like a 3-D Fortran array).
+It is easier to code than to explain or visualize
+a spool or torus wrapped with string, etc.
+Vector-valued time signals meaning multichannel time series \cite{fgdp}
+appear to be related to a scalar function of the space axes,
+but that relationship is not helpful here.
+
+
+
+\section{EXAMPLES OF SIMPLE 2-D RECURSIVE FILTERS}
+
+\par
+Figures
+\ref{fig:wrap} and \ref{fig:hback} contain this 2-D filter
+\begin{equation}
+\left[
+        \begin{array}{cc}
+                0    & -1/4 \\
+                1    & -1/4 \\
+                -1/4 & -1/4
+        \end{array}
+        \right]
+\label{eqn:filterfour}
+\end{equation}
+Let us experiment using this 2-D filter as a recursive filter.
+In Figure \ref{fig:wrap} the input is shown on the left.
+This input contains two copies of the filter (\ref{eqn:filterfour})
+near the top of the frame
+and some impulses near the bottom boundary.
+The second frame in Figure \ref{fig:wrap} is the result
+of deconvolution by the filter (\ref{eqn:filterfour}).
+Notice that deconvolution
+turns the filter itself into an impulse,
+while it turns the impulses
+into comet-like images.
+The use of a helix is evident
+by the comet images wrapping around the vertical axis.
+
+\activeplot{wrap}{width=4in,height=2in}{} { 
+        Illustration of 2-D deconvolution.
+	Left is the input $\bold q$.
+	Right is after deconvolution $\bold q/\bold F$
+	with the filter (\protect\ref{eqn:filterfour}).
+        }
+
+\par
+Using the result of Figure
+\ref{fig:wrap} as an input,
+the first frame in Figure
+\ref{fig:hback}
+results from backwards recursion,
+filtering backwards along the helix, the adjoint operator $\bold F'$.
+%\activesideplot{hback}{width=3in,height=1.5in}{} {
+\activeplot{hback}{width=4in,height=2.0in}{} {
+        Left is $(\bold q/\bold F)/\bold F'$
+        and right is
+        $((\bold q/\bold F)/\bold F')\bold F'\bold F$.
+        }
+The adjoint blows energy leftward.
+Filtering forward and backwards has implemented
+a symmetrical smoothing operator $(1/\bold F)/\bold F'$.
+The last frame in Figure \ref{fig:hback}
+shows that the two deconvolution smoothers can be inverted
+by convolution,
+convolving once with filter (\ref{eqn:filterfour})
+and once with its adjoint (reverse on both axes).
+We see we are back where we started.
+No errors, no evidence remains of any of the boundaries
+where we have wrapped and truncated.
+Using the helix, we find that
+one-dimensional polynomial division is a rapidly invertible
+{\it multidimensional}
+transformation,
+one with many adjustable parameters.
+
+%\par
+%In Figure \ref{fig:pdadj},
+%many inputs are tested.
+%Starting from the left are a low-pass blob,
+%a Ricker wavelet, the filter (\ref{eqn:filterfour}) itself, and a couple
+%impulses, one near the bottom boundary.
+%The second frame shows deconvolution by the filter (\ref{eqn:filterfour}).
+%The third frame compounds the second frame
+%with an adjoint (reverse time) deconvolution.
+%(Instead of blowing plumes to the right, it blows them to the left.)
+%The fourth frame convolves the result with the original filter
+%and its adjoint;
+%and we see we are back where we started.
+%No errors, no evidence remains of any of the boundaries
+%where we have wrapped and truncated!
+%
+%\activeplot{pdadj}{width=3.7in,height=3.7in}{} { 
+%        Recursive filtering backwards (leftward on the space axis)
+%        is done by the {\it adjoint} of 2-D deconvolution.
+%        Here we see that 2-D deconvolution compounded with its adjoint
+%        is exactly inverted by 2-D convolution and its adjoint.
+%        }
+
+%\par
+%I found myself with a powerful convolution/deconvolution
+%program, but I did not have a bag full of 2-D filters.
+%Further, I knew that a great number of filters are unstable
+%for deconvolution.
+%I recalled a variant of Rouch$\acute{\rm e}$'s theorem
+%that if the sum of the absolute values of the filter coefficients
+%after the onset pulse is less than the pulse,
+%then the filter is ``positive real,''
+%hence ``minimum phase,'' hence stable in polynomial division.
+%Ironically, it is the ``almost unstable'' filters
+%that hold the greatest interest,
+%because they are the ones that move energy long distances.
+%To make long impulse-responses of deconvolution,
+%I choose all the adjustable filter coefficients to be negative
+%and to sum to $-1.0$,
+%as does (\ref{eqn:filterfour}).
+%For damping, I take the absolute value of the sum to be
+%a little less than unity.
+
+
+
+\section{PROGRAM FOR MULTIDIMENSIONAL CONVOLUTION}
+Let us unroll the filter helix seen in Figure \ref{fig:sergey-helix}
+and see what we have.
+Start from the idea that a 2-D filter is generally made
+from a cluster of values near one another in two dimensions
+similar to the Laplacian operator in the figure.
+We see that in the helical approach,
+a 2-D filter is a 1-D filter containing some long intervals of zeros.
+The intervals are the length of a 1-D seismogram.
+\par
+A program for 2-D convolution with a 1-D convolution program,
+could convolve with the somewhat long 1-D strip,
+but it is much more cost effective to ignore the many zeros,
+which is what we do.
+We do not multiply by the backside zeros, nor do we even store them in memory.
+Whereas an ordinary convolution program would do time shifting
+by a code line like {\tt ip=iq-lag},
+subroutine
+\texttt{helicon()}
+ignores the many zero filter values on backside of the tube
+by using the code {\tt ip=iq-lag(ib)}
+where a counter {\tt ib} ranges over the nonzero filter coefficients.
+Before subroutine {\tt helicon()} is invoked,
+we need to prepare two lists,
+one list containing nonzero filter coefficients {\tt bb(ib)},
+and the other list containing the corresponding lags {\tt lag(ib)}
+measured to include multiple wraps around the helix.
+For example, the 2-D Laplace operator
+\begin{equation}
+\label{eqn:2dlaplace}
+\begin{array} {rrr}
+      &  1 &     \\
+ 1    & -4 &    1 \\
+      &  1 &
+\end{array}
+\end{equation}
+can be thought of as the 1-D filter
+\begin{equation}
+\label{eqn:2dlapfil}
+1,0,\cdots,0,1,-4,1,0,\cdots,0,1,0,\cdots
+\end{equation}
+The first filter coefficient (at lag 0)
+in the filter (\ref{eqn:2dlapfil})
+is $+1.0$ as is implicit to subroutine {\tt helicon()}.
+To apply the remaining Laplacian coefficients on a $1000\times 1000$ mesh
+requires the two four-component vectors:
+\par\noindent
+\footnotesize
+\begin{verbatim}
+                i    lag(i)   bb(i)
+               ---   ------   -----
+                1      999      1.0
+                2     1000     -4.0
+                3     1001      1.0
+                4     2000      1.0
+\end{verbatim}
+\normalsize
+
+
+
+\par
+Subroutine {\tt helicon()} did the convolution job for Figure \ref{fig:diamond}.
+The second half of subroutine {\tt helicon()} does adjoint filtering.
+The adjoint of filtering is filtering backwards.
+[The ends of the 1-D axis are a little tricky
+(one end transient, the other truncated)
+but the code passes the dot-product test for adjoints
+$\bold q'(\bold B\bold p)=(\bold B'\bold q)'\bold p$.]
+
+\listing{helicon.rt}
+
+\par
+The companion program for deconvolution is virtually identical,
+except for the obvious differences between equations
+(\ref{eqn:convolution}) and
+(\ref{eqn:deconvolution}).
+%(With some sly tricks defining the inputs,
+%you could even use the same program for convolution as for deconvolution.)
+
+\section{FEATURES OF 1-D THAT APPLY TO MANY DIMENSIONS}
+
+Time-series analysis is rich with concepts that
+the helix now allows us to apply to many dimensions.
+First is the notion of an impulse function.
+Observe that an impulse function on the 2-D surface
+of the helical cylinder maps to an impulse function
+on the 1-D line of the unwound coil.
+An autocorrelation function that is an impulse
+corresponds both to a white (constant) spectrum in 1-D and
+to a white (constant) spectrum in 2-D.
+%An autocorrelation of a typical two-dimensional data field
+%will drop off with two-dimensional distance from the zero lag.
+%On the one-dimensional helix,
+%the autocorrelation gets re-energized
+%when the lag is an integer multiple of the circumference of the helix.
+A causal filter in one dimension has
+a curious shape on the two-dimensional helix.
+In one dimension,
+the causal filter has zeros before the ``1.0'' and various values after it.
+Say the nonzero filter coefficients on the cylinder
+lie within a short distance (two lags) from the ``1.0''.
+Extract the little 2-D patch (which is the end of the 1-D filter).
+I display it reversed on both axes so the reader can envision it 
+as crosscorrelation,
+first moving down the first seismogram and then down the next.
+\begin{equation}
+\label{eqn:2dpef}
+\begin{array}{ccccc}
+        \begin{array}{ccc}
+                u  & g &   b \\
+                s  & f &   a \\
+                q  & e &  \bold 1    \\
+                p  & d &   0 \\
+                h  & c &   0
+        \end{array}
+        &\quad=\quad&
+        \begin{array}{ccc}
+                u  & g &  b        \\
+                s  & f &  a        \\
+                q  & e &  \cdot    \\
+                p  & d &  \cdot    \\
+                h  & c &  \cdot
+        \end{array}
+         &\quad +\quad&
+        \begin{array}{ccc}
+                \cdot &\cdot &  \cdot      \\
+                \cdot &\cdot &  \cdot      \\
+                \cdot &\cdot &  \bold 1    \\
+                \cdot &\cdot &  0          \\
+                \cdot &\cdot &  0
+        \end{array}
+%  \\
+%  \\
+%  \\
+%        {\rm 2-D \ filter}
+%           &=&
+%        {\rm variable}
+%          &\quad +\quad&
+%        {\rm constrained}
+\end{array}
+\end{equation}
+where $a,b,c,...,u$ are adjustable coefficients.
+Thus we conclude that the 2-D analog of a 1-D causal filter
+has its abrupt beginning along the side of the 2-D filter.
+
+\par
+A special causal filter that unites many well established concepts
+in time-series analysis is the prediction-error-filter (PEF).
+A 2-D PEF, like a 1-D PEF, is a causal filter with adjustable coefficients
+as in the array (\ref{eqn:2dpef}),
+that are adjusted to minimize the filter's output energy
+(for a particular input signal).
+That the 2-D PEF should have its beginning along a side
+(instead of at a corner)
+is an abstract idea that I have always found difficult to teach clearly,
+until I fell upon the helix explanation.
+
+\par
+Here is a brief summary of important ideas in time-series analysis
+that the helix makes applicable in higher dimensions:
+
+\begin{itemize}
+\item
+The filter $(a, b, c, ..., u)$ is the negative of the prediction filter.
+The filter $(1, a, b, c, ..., u)$ is the prediction-error filter.
+\item
+The method of least-squares is used to find the prediction filter.
+This is also called ``autoregression''.
+\item
+Textbooks \cite{gee}
+show that the spectrum of the output of
+the PEF tends towards whiteness as the filter length increases.
+Thus the spectrum of the PEF itself tends to the inverse of that of its input.
+(Noncausal filters do not have white outputs
+and cannot be used recursively.)
+
+\item
+A time series can be decomposed into random impulses (white spectrum)
+convolved with a natural wavelet that is the inverse of the PEF.
+%This is the Wold Decomposition Theorem.
+\item
+For any power spectrum,
+there is a causal wavelet (with that spectrum)
+that can be found by ``spectral factorization''.
+In the frequency domain this is known as the Kolmogoroff
+\shortcite{kolmogoroff} method.
+\item
+The PEF has the property of ``minimum phase'' which means that
+both it and its convolutional inverse are causal.
+Thus, we can design stable multidimensional recursive filters
+as we do in one dimension.
+
+\item
+Stable filters can be modeled as layered media where waves
+resonate among reflection coefficients bounded in absolute value by unity.
+Such models help in PEF estimation by the
+Burg \shortcite{burgthesis} method.
+%\cite{fgdp}.
+\end{itemize}
+
+\par
+For many years it has been true that
+our most powerful signal-analysis techniques
+are in {\em  one}-dimensional space,
+while our most important applications are in {\em  multi}-dimensional space.
+The helical coordinate system makes a giant step
+towards overcoming this difficulty.
+The many features of 1-D theory outlined above
+are now awaiting multidimensional application.
+
+
+\section{FINITE DIFFERENCES ON A HELIX}
+The function
+\begin{equation}
+\label{eqn:2dlapin1d}
+\bold r = (-1,0,\cdots,0,-1,4,-1,0, \cdots,0,-1)
+\end{equation}
+is an autocorrelation function.
+It is symmetrical about the ``4'' and its Fourier transform
+is positive for all frequencies.
+Digging out an old textbook \cite{fgdp},
+we discover
+how to compute a causal wavelet with this autocorrelation.
+I used the ``Kolmogoroff spectral-factorization method''
+to find this wavelet $\bold h$:
+\begin{equation}
+\bold h \eq (1.791,-.651,-.044,-.024,\cdots,\cdots,-.044,-.087,-.200,-.558 )
+\label{eqn:lapfacrow}
+\end{equation}
+Wind the signal $\bold r$ around a
+vertical-axis helix to see its two-dimensional shape $\bold R$:
+\begin{equation}
+\bold R \eq
+\left[
+        \begin{array} {rrr}
+               & -1 &     \\
+        -1     &  4 &  -1 \\
+               & -1 &
+        \end{array}
+\right]
+\label{eqn:lap2d}
+\end{equation}
+This 2-D filter is
+is the negative of the finite-difference representation
+of the negative of the Laplacian operator, generally denoted
+$\nabla^2= {\partial^2\over \partial x^2} + {\partial^2\over \partial y^2} $.
+Now wind the signal $\bold h$ around the same helix
+to see its two-dimensional shape $\bold H$:
+\begin{equation}
+\label{eqn:lapfac}
+\bold H \eq
+  \left[
+    \begin{array} {rrrrrrrrr}
+             &      &       &       & 1.791 &  -.651 & -.044  & -.024& \cdots \\
+      \cdots &-.044 & -.087 & -.200 & -.558 &        &        &      &
+    \end{array}
+  \right]
+\end{equation}
+In the 2-D representation (\ref{eqn:lapfac})
+we see the coefficients diminishing rapidly away from maximum value 1.791.
+My claim is that the 2-D autocorrelation of (\ref{eqn:lapfac})
+is (\ref{eqn:lap2d}).
+You verified this idea
+at the beginning of this paper where the numbers were all ones.
+You can check it again in a few moments
+if you drop the small values, say 0.2 and smaller.
+
+\par
+Since
+the autocorrelation of $\bold H$ is
+$\bold H'\bold H =\bold R=-\nabla^2$
+is a {\it second} derivative,
+the operator $\bold H$ must be something like a {\it first} derivative.
+As a geophysicist, I found it natural to compare
+the operator ${\partial\over\partial y}$
+to $\bold H$ by applying them to a local topographic map.
+The result shown in
+Figure \ref{fig:helocut}
+is that $\bold H$ enhances drainage patterns whereas
+${\partial\over\partial y}$ enhances mountain ridges.
+%\activesideplot{helocut}{width=3in,height=4.0in}{} {
+\activeplot{helocut}{width=6in,height=8.6in}{} {
+        (a) Topography,
+	(b) helical derivative,
+	(c) slope south.
+        }
+
+\par
+Our construction makes $\bold H$ have the energy spectrum $k_x^2+k_y^2$,
+so the magnitude of its Fourier transform is $\sqrt{|k_x^2+k_y^2|}$.
+This rotationally invariant function in the Fourier domain
+contrasts sharply with the nonrotationally invariant
+function shape in $(x,y)$-space.
+The difference must arise from the phase spectrum.
+The factorization (\ref{eqn:lapfac})
+is nonunique in that causality
+associated with the helix mapping
+can be defined along either $x$ or $y$ axes;
+thus the operator
+(\ref{eqn:lapfac})
+can be rotated or reflected.
+
+\par
+The operator $\bold H$ has
+curious similarities and differences
+with the familiar gradient and divergence operators.
+In two-dimensional physical space,
+the gradient maps one field to {\em two} fields
+(north slope and east slope).
+The factorization of $-\nabla^2$ with the helix
+gives us the operator $\bold H$
+that maps one field to {\em  one} field.
+Being a one-to-one transformation
+(unlike gradient and divergence)
+the operator $\bold H$ is potentially invertible
+by deconvolution (recursive filtering).
+
+\par
+I have chosen the name\footnote{
+        Any fact this basic should be named in some earlier field
+        of mathematics or theoretical physics.
+        Admittedly, the concept exists on an infinite Cartesian plane
+        without a helix, but all my codes in a finite space involve the helix,
+        and the helix concept led me to it.
+        }
+``helix derivative''
+or ``helical derivative'' for the operator $\bold H$.
+A telephone pole has a narrow shadow behind it.
+The helix integral (middle frame of Figure \ref{fig:lapfac})
+and the helix derivative (left frame)
+show shadows with an angular bandwidth approaching $180^\circ$.
+Thus, $\bold H$ is much less directional than either
+${\partial\over\partial x}$ or
+${\partial\over\partial y}$.
+
+%An example is shown in Figure \ref{fig:lapfac}.
+%\activesideplot{lapfac}{width=3in,height=1.0in}{} {
+\activeplot{lapfac}{width=6in,height=2.0in}{} {
+        Deconvolution by a filter whose autocorrelation
+        is the two-dimensional Laplacian operator.
+        Amounts to solving the Poisson equation.
+        Left is $\bold q$;
+        Middle is $\bold q/\bold H$;
+        Right is $(\bold q/\bold H)/\bold H'$.
+        }
+
+\par
+This is where the story all comes together.
+One-dimensional theory, such as the Kolmogoroff spectral factorization,
+produces not merely a causal wavelet
+with the required autocorrelation.
+It produces a wavelet that is stable in deconvolution.
+Using $\bold H$ in one-dimensional polynomial division,
+we can solve many formerly difficult problems very rapidly.
+Consider the Laplace equation with sources (Poisson's equation).
+Polynomial division and its reverse (adjoint) gives us
+$\bold p =(\bold q/\bold H)/\bold H'$
+which means that we have solved
+$\ \ \nabla^2 \bold p = -\bold q\ \ $ in Figure \ref{fig:lapfac}
+by using polynomial division on a helix.
+Using the seven coefficients shown,
+the cost is fourteen multiplications
+(because we need to run both ways) per mesh point.
+
+
+
+\subsection{Matrix view of the helix}
+Finally, let us look at the helix from the view of matrices
+and numerical analysis.
+This is not easy because the matrices are so large.
+Discretize the $(x,y)$-plane to an $N\times M$ array
+and pack the array into a vector of $N\times M$ components.
+Likewise pack the Laplacian operator $\partial_{xx}+\partial_{yy}$
+into a matrix.
+For a $4\times 3$ plane, that matrix is shown in equation (\ref{eqn:huge}).
+\begin{equation}
+\label{eqn:huge}
+-\ \nabla^2 \eq
+\begin{array}{|rrrr|rrrr|rrrr|} \hline
+&&&& &&&& &&&  \\
+\  4\ &\-1\ &\ \cdot\ &\ \cdot\
+&\ -1\ &\ \cdot\ &\ \cdot\ &\ \cdot\
+&\ \cdot\ &\ \cdot\ &\ \cdot\ &\ \cdot\  \\
+&&&& &&&& &&&  \\
+  -1  &   4  &   -1     &  \cdot
+&  \cdot &-1 & \cdot  & \cdot
+& \cdot  &  \cdot  &  \cdot &  \cdot    \\
+&&&& &&&& &&&  \\
+\cdot & -1  &   4  & -1
+&  \cdot  &  \cdot &-1  &  \cdot
+&  \cdot  &  \cdot  &  \cdot  &  \cdot   \\
+&&&& &&&& &&&  \\
+\cdot &  \cdot & -1 &   4
+&  h  &  \cdot  &  \cdot &-1
+&  \cdot  &  \cdot  &  \cdot  &  \cdot  \\
+&&&& &&&& &&&  \\   \hline
+&&&& &&&& &&&  \\
+  -1  &  \cdot  &  \cdot  &  h
+&   4   &  -1   &  \cdot  &  \cdot
+& -1  &  \cdot  &  \cdot &  \cdot
+\\
+&&&& &&&& &&&  \\
+   \cdot &-1 & \cdot  &  \cdot
+& -1  &   4  &   -1     &  \cdot
+&  \cdot &-1 & \cdot  &  \cdot
+\\
+&&&& &&&& &&&  \\
+  \cdot  &  \cdot &-1  &  \cdot
+&  \cdot &   -1     &   4   & -1
+& \cdot  &  \cdot &-1  &  \cdot
+\\
+&&&& &&&& &&&  \\
+  \cdot  &  \cdot  &  \cdot &-1
+& \cdot  &  \cdot  & -1  &   4
+& h  &  \cdot  &  \cdot &-1
+\\
+&&&& &&&& &&&  \\    \hline
+&&&& &&&& &&&  \\
+  \cdot  &  \cdot  &  \cdot  &  \cdot
+& -1  &  \cdot  &  \cdot  &  h
+&   4   &  -1   &  \cdot  &  \cdot
+\\
+&&&& &&&& &&&  \\
+  \cdot  &  \cdot  &  \cdot  &  \cdot
+&  \cdot &-1 & \cdot  &  \cdot
+& -1  &   4  &   -1     &  \cdot
+\\
+&&&& &&&& &&&  \\
+  \cdot  &  \cdot  &  \cdot  &  \cdot
+& \cdot  &  \cdot &-1  &  \cdot
+&  \cdot &   -1     &   4   & -1
+\\
+&&&& &&&& &&&  \\
+  \cdot  &  \cdot  &  \cdot  &  \cdot
+& \cdot  &  \cdot  &  \cdot &-1
+& \cdot  &  \cdot  & -1  &   4
+\\
+&&&& &&&& &&&  \\   \hline
+\end{array}
+\end{equation}
+\noindent
+\par
+The two-dimensional matrix of coefficients for the Laplacian operator
+is shown in (\ref{eqn:huge}),
+where,
+on a Cartesian space, $h=0$,
+and in the helix geometry, $h=-1$.
+(A similar partitioned matrix arises from packing
+a cylindrical surface into a $4\times3$ array.)
+Notice that the partitioning becomes transparent for the helix, $h=-1$.
+With the partitioning thus invisible, the matrix
+simply represents one-dimensional convolution
+and we have an alternative analytical approach,
+one-dimensional Fourier Transform.
+We often need to solve sets of simultaneous equations
+with a matrix similar to (\ref{eqn:huge}).
+The method we use is triangular factorization.
+
+%\par
+%The (negative of the) Laplacian operator is an autocorrelation
+%(the Fourier transform of a positive function, in this case $k_x^2+k_y^2$).
+%\begin{equation}
+%\label{eqn:2dlapin1d}
+%\bold r \eq (\cdots,0,-1,0,\cdots,0 ,-1,4,-1,0,\cdots,0,-1,0,\cdots)
+%\end{equation}
+%The signal $\bold h$
+%\begin{equation}
+%\bold h \eq (1.791,-.651,-.044,-.024,\cdots ,-.044,-.087,-.200,-.558 )
+%\label{eqn:lapfacrow}
+%\end{equation}
+%has the autocorrelation $\bold r$.
+%Traditionally, the process of finding a signal $\bold h$
+%with a given autocorrelation is called spectral factorization,
+%and computations proceed by the Kolmogoroff method.
+
+
+Although the autocorrelation $\bold r$ has mostly zero values,
+the factored autocorrelation $\bold h$ from (\ref{eqn:lapfacrow})
+has a great number of nonzero terms,
+but fortunately they seem to be converging rapidly (in the middle)
+so truncation (of the middle coefficients) seems reasonable.
+I wish I could show you a larger matrix, but all I can do is to pack
+the signal $\bold h$ into shifted columns of
+a lower triangular matrix $\bold H$ like this:
+\begin{equation}
+\bold H \ = \ \
+\left[
+\begin{array}{rrrrrrrrrrrr}
+  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\
+  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\
+  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\
+  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\
+  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\
+\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot\\
+\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot&\cdot\\
+\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot&\cdot\\
+\cdot&\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot&\cdot\\
+\cdot&\cdot&\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot&\cdot\\
+\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8&\cdot\\
+\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&\cdot&  -.6&  -.2&  0.0&  -.6&  1.8
+\end{array}
+\right]
+\label{eqn:lapfacmat}
+\end{equation}
+If you will allow me some truncation approximations,
+I now claim that the laplacian represented by the
+matrix in equation (\ref{eqn:huge})
+is factored into two parts
+$-\nabla^2 =\bold H'\bold H$
+which are upper and lower triangular matrices
+whose product forms the autocorrelation seen in (\ref{eqn:huge}).
+Recall that triangular matrices
+allow quick solutions of simultaneous equations by backsubstitution.
+That is what we do with our
+deconvolution program.
+
+
+
+
+\section{GEOESTIMATION: EMPTY BIN EXAMPLE}
+The basic formulation of a geophysical estimation problem
+consists of setting up two goals,
+one for data fitting,
+and the other for model smoothing.
+We have data $\bold d$,
+a map or model $\bold m$,
+a transformation $\bold L$,
+and a roughening filter $\bold A$,
+like the gradient $\nabla$ or the helix derivative $\bold H$.
+The two goals may be written as:
+\begin{eqnarray}
+\label{eqn:fitbin}
+\bold 0 &\approx& \bold r \eq \bold L \bold m - \bold d \\
+\label{eqn:rufmod}
+\bold 0 &\approx& \bold x \eq \bold A \bold m
+\end{eqnarray}
+which defines two residuals,
+a data residual $\bold r$,
+and a model residual $\bold x$, which
+are usually minimized by iterative conjugate-gradient, least-squares methods.
+A common case is ``minimum wiggliness''
+when $\bold A$ is taken to be the gradient operator.
+The gradient is not invertable so we cannot precondition with its inverse.
+On the other hand,
+since $-\nabla^2 = \bf div \cdot grad = H'H$,
+taking $\bold A$ to be the helix derivative $\bold H$,
+we can invert $\bold A$ and proceed with the preconditioning:
+We change the free variable in the
+fitting goals from $\bold m$ to $\bold x$
+(by inverting (\ref{eqn:rufmod}))
+with $\bold m = \bold A^{-1} \bold x$
+and substituting into both goals getting new goals
+\begin{eqnarray}
+\label{eqn:sergey}
+\bold 0 &\approx& \bold L \bold A^{-1} \bold x - \bold d \\
+\label{eqn:simpdamp}
+\bold 0 &\approx& \bold x
+\end{eqnarray}
+In my experience,
+iterative solvers find convergence much more quickly
+when the free variable is the roughened map $\bold x$
+rather than the map $\bold m$ itself.
+
+\par
+Figure \ref{fig:seapef} (left) shows ocean depth
+measured by a Seabeam apparatus.
+\activeplot{seapef}{width=6in,height=3.0in}{} {
+	Filling empty bins with a prediction-error filter.
+        }
+Locations not surveyed are evident as the homogeneous gray area.
+Using a process akin to ``blind deconvolution'' a
+2-D prediction error filter $\bold A$ is found.
+Then missing data values are estimated and shown on the right.
+Preconditioning with the helix speeded this estimation by a factor of about 30.
+The figure required a few seconds of calculation for about $10^5$ unknowns.
+%\activesideplot{seapef}{width=3in,height=1.5in}{} {
+
+\par
+Here is how I came to the helix:
+For estimation theory to be practical in reflection seismology,
+I felt I needed a faster solution to simple problems
+like the Seabeam empty-bin problem.
+To test the idea of a preconditioner
+using two-dimensional polynomial division,
+I first coded it with the ``1.0'' in the corner.
+Then when I tried to put the ``1.0'' on the side where it belongs
+(see (\ref{eqn:2dpef})),
+I could not adequately initialize the filter at the boundaries
+until I came upon the idea of the helix.
+I had never set out to solve the problem
+of stability of multidimensional feedback filtering
+(which I believed to be impossibly difficult).
+Serendipity.
+
+
+%\section{APPLICATION OF THE HELIX TO GEOESTIMATION (deprecated)}
+%Multidimensional recursive filters should have a revolutionary impact
+%in geophysical estimation (often called inversion).
+%The basic formulation of a geophysical estimation problem
+%consists of setting up two goals,
+%one for data fitting,
+%and the other for model smoothing.
+%These two goals may be written as:
+%\begin{eqnarray}
+%\bold 0 &\approx& \bold L \bold m - \bold d \\
+%\bold 0 &\approx& \bold A \bold m
+%\end{eqnarray}
+%which defines two residuals,
+%a so-called ``data residual'' and a ``model residual'' that
+%are usually minimized by conjugate-gradient, least-squares methods.
+%
+%\par
+%Perhaps the most straightforward application is geophysical mapping.
+%Then $\bold d$ is data sprinkled randomly around in space,
+%$\bold L$ is the linear interpolation operator,
+%and $\bold m$ is the unknown map values on a Cartesian mesh.
+%Many map pixels have no data values;
+%and they are determined by the model-residual goal (damping)
+%which is generally specified by a ``roughening operator'' $\bold A$.
+%In my last published book, PVI,
+%I began exploring multidimensional PEFs.
+%In my current lectures,
+%``Geophysical Exploration Mapping (GEM)\footnote{
+%        Freely available on the WWW
+%        at http://sepwww.stanford.edu/sep/prof/
+%        },''
+%I use 2-D PEFS for damping geophysical map estimates.
+%There I also find that binning
+%is often a useful approximation to interpolation $\bold L$.
+%With binning, our fitting goals look formally the same,
+%but they are a little easier to understand
+%\begin{eqnarray}
+%\label{eqn:fitbin}
+%	\bold 0 &\approx& \bold K \bold m - \bold b \\
+%\label{eqn:rufmod}
+%	\bold 0 &\approx& \bold A \bold m \quad = \quad \bold x
+%\end{eqnarray}
+%where $\bold b$ denotes binned data values
+%and $\bold K$ is an identity matrix for nonempty bins
+%and zero for empty ones.
+%Also, I introduce the roughened model $\bold x=\bold A\bold m$.
+%Both PVI and GEM show how to estimate the PEF $\bold A$
+%and show that the roughened model $\bold x$ is indeed
+%a ``spectrally whitened'' model.
+%It is white in the multidimensional space of the model
+%and white in the space of the unwound helix.
+%In other words, the autocorrelation of $\bold x$
+%is an impulse function in either one-dimensional ``unwound'' space
+%or in multidimensional physical space.
+%
+%\par
+%I found that map-estimation problems converge disappointingly slowly.
+%A preconditioner is a change of variables
+%that somehow allows iterative solvers
+%to get their solution in fewer numbers of iterations.
+%It is easy to guess a preconditioner
+%and try it to see if it helps.
+%Start from the fitting goals (\ref{eqn:fitbin}) and (\ref{eqn:rufmod})
+%for finding the model $\bold m$, and any transformation $\bold B$.
+%Implicitly define a new variable $\bold y$
+%by $\bold m = \bold B \bold y$;
+%insert it into the goals (\ref{eqn:fitbin}) and (\ref{eqn:rufmod});
+%iteratively solve for $\bold y$;
+%and finally convert $\bold y$ back
+%to $\bold m$ with $\bold m = \bold B \bold y$.
+%You have found a good preconditioner if you have solved
+%the problem in fewer iterations.
+%
+%\par
+%The helix enters the picture because it offers us
+%another guess for the operator $\bold B$.
+%A colleague, Sergey Fomel demonstrated
+%that the guess $\bold B = \bold A^{-1}$
+%is an outstanding choice,
+%speeding by an order of magnitude (or more)
+%the solution to the first problem he tried.
+%In other words, instead of iteratively fitting the goals
+%(\ref{eqn:fitbin}) and (\ref{eqn:rufmod})
+%for the model $\bold m$
+%we recast those goals for
+%the whitened model $\bold x$.
+%Substituting $\bold m=\bold A^{-1}\bold x$
+%into the fitting goals we get
+%\begin{eqnarray}
+%\label{eqn:sergey}
+%\bold 0 &\approx& \bold K \bold A^{-1} \bold x - \bold b \\
+%\label{eqn:simpdamp}
+%\bold 0 &\approx& \bold x
+%\end{eqnarray}
+%
+%\par
+%(When a fitting task is large
+%and the iterations cannot go to completion
+%then it is often suggested that we simply omit the damping
+%(\ref{eqn:simpdamp})
+%and regard the results of each iteration
+%as the result of decreasing the amount of model damping.
+%We find this idea to have merit when the model goal is cast as
+%$\bold 0 \approx \bold x$
+%but not when the model smoothing goal is cast in the equivalent form
+%$\bold 0 \approx \bold A \bold m$.)
+%
+%
+%\par
+%To move towards the fitting goal (\ref{eqn:sergey}),
+%we start at $\bold x=\bold x_0$ where often $\bold x_0=\bold 0$.
+%For each iteration, we apply polynomial division
+%by the PEF on the helix, $\bold A^{-1}$.
+%It is very quick.
+%At the end, we can plot the deconvolved map $\bold x$,
+%the map itself $\bold m = \bold A\bold x$,
+%or the known bin values with the empties replaced by their prediction,
+%$\bold K\bold m +(\bold I-\bold K)\bold A\bold x$.
+%Fomel's results are described later
+%and shown in Figure \ref{fig:seaspeed}.
+%His results are exciting because they solve the problem so rapidly
+%that we anticipate success with problems of industrial scale.
+
+\par
+This example suggests that the
+philosophy of image creation by optimization
+has a dual orthonormality:
+First, Gauss (and common sense) tells us that the data residuals
+should be roughly equal in size.  Likewise in Fourier space
+they should be roughly equal in size, which means they should
+be roughly white, i.e. orthonormal.
+(I use the word ``orthonormal''
+because white means the autocorrelation is an impulse,
+which means the signal is statistically orthogonal
+to shifted versions of itself.)
+Second,
+to speed convergence of iterative methods,
+we need a whiteness, another orthonormality, in the solution.
+The map image, the physical function that we seek, might
+not be itself white, so we should solve first for another variable,
+the whitened map image, and as a final step,
+transform it to the ``natural colored'' map.
+
+
+
+\par
+Often geophysicists create a preconditioning matrix $\bold B$
+by inventing columns that ``look like'' the solutions that they seek.
+Then the space $\bold x$ has many fewer components
+than the space of $\bold m$.
+This approach is touted as a way of introducing
+geological and geophysical prior information into the solution.
+Indeed, it strongly imposes the form of the solution.
+This approach is more like ``curve fitting'' than ``inversion.''
+My preferred approach is
+not to invent the columns of the preconditioning matrix,
+but to estimate the prediction-error filter of the model and use its inverse.
+
+
+
+
+%Figure \ref{fig:seabin90} shows measurements of ocean depth
+%where empty bins are filled with the average of all bins.
+%\activesideplot{seabin90}{width=3in,height=3.0in}{} {
+%        Ocean depth measured with SeaBeam sounder
+%        }
+%
+%Figure \ref{fig:sealap90} shows measurements of ocean depth
+%where empty bins were filled by minimizing the energy in
+%the Laplacian applied to the depth map
+%(more details in my free on-line book, GEM).
+%
+%\activesideplot{sealap90}{width=3in,height=3.0in}{} {
+%        Empty bins filled by minimizing the energy
+%        output from the Laplacian operator.
+%        }
+%
+%Figure \ref{fig:seaspeed} shows ocean depth
+%where empty bins are filled
+%using a two-dimensional prediction error filter (PEF).
+%To get this result,
+%Sergey Fomel used the data fitting goal (\ref{eqn:sergey})
+%and ignored the model damping goal (\ref{eqn:simpdamp}).
+%We are delighted by the results in Figure \ref{fig:seaspeed}.
+%If you like the bottom left frame, the speedup is a factor of 40.
+%If you prefer the bottom right frame, the speedup is a factor of 10.
+%
+%\activeplot{seaspeed}{width=6in,height=8.0in}{} { 
+%        Empty bins filled by PEF.
+%	Top is from GEM, without preconditioning.
+%	Middle is Fomel's predicted data with preconditioning.
+%	Bottom is known plus predicted data.
+%        }
+%
+%\par
+%The original data in Figure \ref{fig:seabin90} is
+%given densely enough in some locations
+%that we can estimate the PEF there.
+%We assume stationarity by applying that same PEF everywhere
+%to spread information to fill the image.
+
+\section{FURTHER APPLICATIONS}
+I expect applications to rapidly outpace what I write here
+(that's been happening during the review process)
+but anyway I indicate a few new directions.
+
+\par
+Velocity estimation resembles the empty-bin problem
+because data quality provides us with velocity information
+in some locations but not in others.   
+Where we have no velocity information,
+we often have an idea of the orientation of bedding planes
+or we have other dip information that tells us how to
+interpolate or smooth velocity between measurement locations.
+Figure \ref{fig:dip}
+\activeplot{dip}{width=6in,height=2.0in}{} { 
+        This filter is my guess at a simple low-order
+        2-D filter whose inverse times its inverse adjoint
+        is approximately a dipping seismic arrival.
+        }
+shows how easy it is to use the helix to create directional smoothers.
+Clapp et.al~\shortcite{flags}
+demonstrate constructing velocity functions
+via the helix by the use of directional smoothers or ``flags.''
+The space-variable flag filter is introduced as the regularization
+for a conventional velocity estimation process.
+
+
+\par
+Poststack 3-D wave-equation migration is another area ripe for the helix.
+When 3-D became important, the finite-difference method declined
+because we were unable to find rapid solutions to large scale
+algebraic equations with coefficient matrices like (\ref{eqn:huge}).
+A first question to be asked,
+however, is whether the helix does anything new
+that we could not do with Fourier transforms?
+Certainly, much of the above depends on Fourier transforms,
+and some could have been done with Fourier transforms.
+Recursive filtering is often faster than Fourier transforms,
+but the real contribution of the helix depends
+on a weakness of Fourier transformation.
+The frequency domain is great for differential equations
+with constant coefficients,
+stationary statistics,
+and regularly sampled data,
+but its utility diminishes when these conditions are not met.
+This theme can be developed further
+into 3-D poststack migration process that handles 3-D velocity variation
+in a wave-equation consistent manner \cite{helimig}.
+
+\par
+Spatial filters easily handle aliased data.
+Figure \ref{fig:waves}
+\activeplot{waves}{width=4in,height=2.0in}{} { 
+        This filter is my guess at a simple low-order
+        2-D filter whose inverse
+        contains plane waves of two different dips.
+        One of them is spatially aliased.
+        }
+shows a filter that destroys two waves, one at the border of aliasing,
+the other well beyond aliasing.
+The figure shows that the inverse of such a filter creates aliased plane waves.
+Claerbout
+\shortcite{pvi} illustrates synthetic data processing beyond aliasing.
+Recently Crawley \shortcite{shotinterp}
+began demonstrating stacking on field data
+that is aliased in offset at constant midpoint.
+Again, the helix should accelerate convergence.
+
+
+%\par
+%An important task in seismic data processing in petroleum exploration,
+%known as ``post-stack migration'',
+%is extrapolating an observed wavefield
+%down into a heterogeneous earth model.
+%Considerable effort goes into estimating $v(x,y,z)$ and proper modeling
+%of wavefields with it.
+%Basically, we begin from the dispersion relation
+%	\begin{equation}
+%k_z \eq \sqrt{ \omega^2/v^2 - k_x^2 - k_y^2 }
+%	\end{equation}
+%and make a truncated series expansion
+%	\begin{equation}
+%ik_z \eq {i\omega\over v} - {v^2 \over 2i\omega } (k_x^2 + k_y^2 )
+%	\end{equation}
+%Inverse Fourier transforming $x$, $y$, and $z$ gives the operator
+%	\begin{equation}
+%	\label{eqn:extrap}
+%{\partial\over \partial z} - {i\omega\over v} - {v^2 \over 2i\omega } \nabla^2
+%	\end{equation}
+%A ``local planewave concept'' says that although we have invoked
+%Fourier transformation to get to
+%the operator (\ref{eqn:extrap}),
+%it is reasonable to apply this operator
+%to a wavefield $P(x,y,z,\omega)$ when $v(x,y,z) \ne {\rm const}$
+%(if the derivatives of the velocity are small compared to a wavelength).
+%Discretizing the $z$-axis
+%leads us to simultaneous algebraic equations like
+%\begin{equation}
+%\label{eqn:poststack}
+%\left(-i\alpha {\bf I} -{\bf \nabla}^2 \right) {\bf p}_{z+\Delta z} = 
+%\left(-i\alpha {\bf I} +{\bf \nabla}^2 \right) {\bf p}_{z}.
+%\label{poststack}
+%\end{equation}
+%where $\alpha = \frac{2 \omega}{v \Delta z}$.
+%The matrix of coefficients in equation (\ref{eqn:poststack})
+%resembles
+%(\ref{eqn:huge}) with a complex function added to the diagonal,
+%a problem well suited to the helix.
+%
+
+\ACK
+I am delighted to acknowledge many inspirational conversations
+with Sergey Fomel,
+who also made Figures \ref{fig:sergey-helix} and \ref{fig:seapef}.
+I would like to thank Dave Nichols, Bill Harlan, and Bill Symes
+for teaching me about preconditioners.
+
+
+\bibliographystyle{sep}
+\bibliography{jon}
+

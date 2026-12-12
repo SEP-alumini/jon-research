@@ -1,0 +1,58 @@
+<title>
+Some mathematical problems in earth imaging
+</title>
+
+<H1>
+Some mathematical problems in earth imaging
+</H1>
+<hr>
+lecture by Professor Jon Claerbout at
+Stanford Center for Computational Mathematics
+(SCCM) Feb 14, 1997
+<hr>
+<p>
+
+
+First I'll tell you about two mathematical problems in earth imaging
+that geophysicists have solved rather badly.  Then I'll
+show you lots of examples of imaging problems and solutions
+with acoustics and radar.
+
+<p>
+The first problem is understanding daylight imaging.
+The source of light in your visual field could be either from a point or
+could be diffuse but your brain easily forms an image of your surroundings.
+Switch from light waves to sound waves, and allow your ears to slide all 
+around the walls of a noisy room.  What mathematical function
+would you apply to your aural sensors to tell you the shape
+of the furniture in the room?   I'll tell you our guess.
+
+<p>
+Second is the problem of inverses to huge matrices.
+These matrices link echo soundings with earth images.
+The earth images are about a thousand cubed pixels (voxels)
+and the echo soundings vector is so big that it doesn't
+fit in the RAM of any supercomputer.
+The matrix is so huge that nobody would dream of writing it anywhere,
+not even on tape, but we can multiply vectors by it and its transpose.
+How do we make an approximate inverse?  The transpose matrix
+is the first guess, good enough for many successful businesses.
+How do we get a better inverse?  Not by an infinite sequence
+in Krylov space but we can afford one term and maybe two.
+Maybe by an optimum scaling diagonal operator before and after the adjoint.
+Please help us guess the forms of these diagonal operators.
+I'll tell you a few clues we have come up with.
+
+<p>
+If we have any time left, I'll tell you about my free book
+available at http://sepwww.stanford.edu/data/media/public/sep//prof
+The book is about the estimation and construction of geophysical maps.
+We follow physical measurements from some geophysical sounding devices
+to a geophysical map, a 1-, 2-, or 3-dimensional Cartesian mesh
+that is easily transformed to a graph, map image, or computer movie.
+Map estimation is a subset of ``geophysical inverse theory,''
+itself a kind of ``theory of how to find everything.''
+In contrast to ``everything,'' maps have an organized structure
+(covariance) that makes their estimation more concrete and visual,
+leading to many appealing results.
+

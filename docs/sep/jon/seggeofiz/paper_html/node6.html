@@ -1,0 +1,293 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<!--Converted with LaTeX2HTML 97.1 (release) (July 13th, 1997)
+ by Nikos Drakos (nikos@cbl.leeds.ac.uk), CBLU, University of Leeds
+* revised and updated by:  Marcus Hennecke, Ross Moore, Herb Swan
+* with significant contributions from:
+  Jens Lippman, Marek Rouchal, Martin Wilck and others -->
+<HTML>
+<HEAD>
+<TITLE>FINITE DIFFERENCES ON A HELIX</TITLE>
+<META NAME="description" CONTENT="FINITE DIFFERENCES ON A HELIX">
+<META NAME="keywords" CONTENT="index">
+<META NAME="resource-type" CONTENT="document">
+<META NAME="distribution" CONTENT="global">
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso_8859_1">
+<LINK REL="STYLESHEET" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.css">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node8.html">
+<LINK REL="previous" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">
+<LINK REL="up" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">
+<LINK REL="next" HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html">
+</HEAD>
+<BODY >
+<body bgcolor="FFFFFF" text="000000">
+<!--Navigation Panel-->
+<A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html">Matrix view of the</A>
+<B> Up:</B> <A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">Multidimensional recursive filters via</A>
+<B> Previous:</B> <A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">FEATURES OF 1-D THAT</A>
+<BR>
+<BR>
+<!--End of Navigation Panel-->
+<H1><A NAME="SECTION00060000000000000000">
+FINITE DIFFERENCES ON A HELIX</A>
+</H1>
+The function
+<A NAME="eqn:2dlapin1d">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:2dlapin1d">&#160;</A><IMG WIDTH="300" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img20.gif"
+ ALT="\begin{displaymath}
+\bold r = (-1,0,\cdots,0,-1,4,-1,0, \cdots,0,-1)\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(7)</TD></TR>
+</TABLE>
+is an autocorrelation function.
+It is symmetrical about the ``4'' and its Fourier transform
+is positive for all frequencies.
+Digging out an old textbook [<A
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node10.html#fgdp">Claerbout1976</A>],
+we discover
+how to compute a causal wavelet with this autocorrelation.
+I used the ``Kolmogoroff spectral-factorization method''
+to find this wavelet <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img21.gif"
+ ALT="$\bold h$">:<A NAME="eqn:lapfacrow">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:lapfacrow">&#160;</A><IMG WIDTH="547" HEIGHT="18"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img22.gif"
+ ALT="\begin{displaymath}
+\bold h \quad = \quad(1.791,-.651,-.044,-.024,\cdots,\cdots,-.044,-.087,-.200,-.558 )\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(8)</TD></TR>
+</TABLE>
+Wind the signal <IMG WIDTH="7" HEIGHT="7" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img23.gif"
+ ALT="$\bold r$"> around a
+vertical-axis helix to see its two-dimensional shape <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img24.gif"
+ ALT="$\bold R$">:<A NAME="eqn:lap2d">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:lap2d">&#160;</A><IMG WIDTH="204" HEIGHT="124"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img25.gif"
+ ALT="\begin{displaymath}
+\bold R \quad = \quad
+\left[
+ \begin{array}
+{rrr}
+ & -1 & \\  -1 & 4 & -1 \\  & -1 &
+ \end{array}\right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(9)</TD></TR>
+</TABLE>
+This 2-D filter is
+is the negative of the finite-difference representation
+of the negative of the Laplacian operator, generally denoted
+<IMG WIDTH="106" HEIGHT="24" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img26.gif"
+ ALT="$\nabla^2= {\partial^2\over \partial x^2} + {\partial^2\over \partial y^2} $">.Now wind the signal <IMG WIDTH="10" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img21.gif"
+ ALT="$\bold h$"> around the same helix
+to see its two-dimensional shape <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$">:<A NAME="eqn:lapfac">&#160;</A>
+<TABLE WIDTH="100%" ALIGN="CENTER">
+<TR VALIGN="MIDDLE"><TD></TD><TD ALIGN="CENTER" NOWRAP><A NAME="eqn:lapfac">&#160;</A><IMG WIDTH="587" HEIGHT="86"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img28.gif"
+ ALT="\begin{displaymath}
+\bold H \quad = \quad
+ \left[
+ \begin{array}
+{rrrrrrrrr}
+ & ...
+ ...ots &-.044 & -.087 & -.200 & -.558 & & & &
+ \end{array} \right]\end{displaymath}"></TD>
+<TD ALIGN="CENTER">(10)</TD></TR>
+</TABLE>
+In the 2-D representation (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html#eqn:lapfac">10</A>)
+we see the coefficients diminishing rapidly away from maximum value 1.791.
+My claim is that the 2-D autocorrelation of (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html#eqn:lapfac">10</A>)
+is (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html#eqn:lap2d">9</A>).
+You verified this idea
+at the beginning of this paper where the numbers were all ones.
+You can check it again in a few moments
+if you drop the small values, say 0.2 and smaller.
+<P><P>
+Since
+the autocorrelation of <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> is
+<IMG WIDTH="120" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img29.gif"
+ ALT="$\bold H'\bold H =\bold R=-\nabla^2$">is a <I>second</I> derivative,
+the operator <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> must be something like a <I>first</I> derivative.
+As a geophysicist, I found it natural to compare
+the operator <IMG WIDTH="14" HEIGHT="22" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img30.gif"
+ ALT="${\partial\over\partial y}$">to <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> by applying them to a local topographic map.
+The result shown in
+Figure <A HREF="#fig:helocut">5</A>
+is that <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> enhances drainage patterns whereas
+<IMG WIDTH="14" HEIGHT="22" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img30.gif"
+ ALT="${\partial\over\partial y}$"> enhances mountain ridges.
+helocutwidth=6in,height=8.6inNR 
+        (a) Topography,
+	(b) helical derivative,
+	(c) slope south.
+        
+<P><P>
+Our construction makes <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> have the energy spectrum <I>k</I><SUB><I>x</I></SUB><SUP>2</SUP>+<I>k</I><SUB><I>y</I></SUB><SUP>2</SUP>,
+so the magnitude of its Fourier transform is <IMG WIDTH="74" HEIGHT="27" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img31.gif"
+ ALT="$\sqrt{\vert k_x^2+k_y^2\vert}$">.This rotationally invariant function in the Fourier domain
+contrasts sharply with the nonrotationally invariant
+function shape in (<I>x</I>,<I>y</I>)-space.
+The difference must arise from the phase spectrum.
+The factorization (<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html#eqn:lapfac">10</A>)
+is nonunique in that causality
+associated with the helix mapping
+can be defined along either <I>x</I> or <I>y</I> axes;
+thus the operator
+(<A HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node6.html#eqn:lapfac">10</A>)
+can be rotated or reflected.
+<P><P>
+The operator <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> has
+curious similarities and differences
+with the familiar gradient and divergence operators.
+In two-dimensional physical space,
+the gradient maps one field to <EM>two</EM> fields
+(north slope and east slope).
+The factorization of <IMG WIDTH="30" HEIGHT="15" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img32.gif"
+ ALT="$-\nabla^2$"> with the helix
+gives us the operator <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$">that maps one field to <EM>one</EM> field.
+Being a one-to-one transformation
+(unlike gradient and divergence)
+the operator <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> is potentially invertible
+by deconvolution (recursive filtering).
+<P><P>
+I have chosen the name<A NAME="tex2html2"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/footnode.html#161"><SUP><IMG  ALIGN="BOTTOM" BORDER="0" ALT="[*]"
+ SRC="http://sepwww.stanford.edu/latex2html/foot_motif.gif"></SUP></A>
+``helix derivative''
+or ``helical derivative'' for the operator <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$">.A telephone pole has a narrow shadow behind it.
+The helix integral (middle frame of Figure <A HREF="#fig:lapfac">6</A>)
+and the helix derivative (left frame)
+show shadows with an angular bandwidth approaching <IMG WIDTH="29" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img33.gif"
+ ALT="$180^\circ$">.Thus, <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> is much less directional than either
+<IMG WIDTH="15" HEIGHT="20" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img34.gif"
+ ALT="${\partial\over\partial x}$"> or
+<IMG WIDTH="14" HEIGHT="22" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img30.gif"
+ ALT="${\partial\over\partial y}$">.<P>
+lapfacwidth=6in,height=2.0inER 
+        Deconvolution by a filter whose autocorrelation
+        is the two-dimensional Laplacian operator.
+        Amounts to solving the Poisson equation.
+        Left is <IMG WIDTH="9" HEIGHT="10" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img9.gif"
+ ALT="$\bold q$">;        Middle is <IMG WIDTH="31" HEIGHT="16" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img35.gif"
+ ALT="$\bold q/\bold H$">;        Right is <IMG WIDTH="67" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img36.gif"
+ ALT="$(\bold q/\bold H)/\bold H'$">.        
+<P><P>
+This is where the story all comes together.
+One-dimensional theory, such as the Kolmogoroff spectral factorization,
+produces not merely a causal wavelet
+with the required autocorrelation.
+It produces a wavelet that is stable in deconvolution.
+Using <IMG WIDTH="14" HEIGHT="11" ALIGN="BOTTOM" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img27.gif"
+ ALT="$\bold H$"> in one-dimensional polynomial division,
+we can solve many formerly difficult problems very rapidly.
+Consider the Laplace equation with sources (Poisson's equation).
+Polynomial division and its reverse (adjoint) gives us
+<IMG WIDTH="100" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img37.gif"
+ ALT="$\bold p =(\bold q/\bold H)/\bold H'$">which means that we have solved
+<IMG WIDTH="73" HEIGHT="17" ALIGN="MIDDLE" BORDER="0"
+ SRC="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/img38.gif"
+ ALT="$\ \ \nabla^2 \bold p = -\bold q\ \ $"> in Figure <A HREF="#fig:lapfac">6</A>
+by using polynomial division on a helix.
+Using the seven coefficients shown,
+the cost is fourteen multiplications
+(because we need to run both ways) per mesh point.
+<P>
+<BR><HR>
+<!--Table of Child-Links-->
+<A NAME="CHILD_LINKS">&#160;</A>
+<UL>
+<LI><A NAME="tex2html78"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html#SECTION00061000000000000000">
+Matrix view of the helix</A>
+</UL>
+<!--End of Table of Child-Links-->
+<HR>
+<!--Navigation Panel-->
+<A NAME="tex2html76"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="next"
+ SRC="http://sepwww.stanford.edu/latex2html/next.gif"></A> 
+<A NAME="tex2html74"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="up"
+ SRC="http://sepwww.stanford.edu/latex2html/up.gif"></A> 
+<A NAME="tex2html68"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="previous"
+ SRC="http://sepwww.stanford.edu/latex2html/previous.gif"></A>   <A HREF=".all_print.sepsh">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="print"
+ SRC="http://sepwww.stanford.edu/latex2html/print.gif"></A> <A HREF="../Gif/.all_clean.clean">
+<IMG WIDTH=56 HEIGHT=46 ALIGN="BOTTOM" BORDER="0" ALT="clean"
+ SRC="http://sepwww.stanford.edu/latex2html/clean.gif"></A>
+<BR>
+<B> Next:</B> <A NAME="tex2html77"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node7.html">Matrix view of the</A>
+<B> Up:</B> <A NAME="tex2html75"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/index.html">Multidimensional recursive filters via</A>
+<B> Previous:</B> <A NAME="tex2html69"
+ HREF="https://sep-alumini.github.io/jon-research/sep/jon/seggeofiz/paper_html/node5.html">FEATURES OF 1-D THAT</A>
+<!--End of Navigation Panel-->
+<ADDRESS>
+Stanford Exploration Project<BR>
+5/21/1998
+</ADDRESS>
+</BODY>
+</HTML>
